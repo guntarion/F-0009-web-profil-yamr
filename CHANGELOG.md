@@ -1,3 +1,25 @@
+## 2026-07-07 19:33:27
+
+feat(kenali-kami): add Muha & Irin branding page with magazine archive and tracking
+
+- Add /kenali-kami page introducing mascot characters Muha & Irin,
+  with an archive of magazine editions cross-linking to the unit each
+  edition features (Masjid, KBTK)
+- Serve magazine PDFs and cropped cover/portrait images as static
+  assets under public/majalah and public/images/kenali-kami
+- Add no-login download tracking via GET /api/kenali-kami/download/[slug]
+  (increments a counter then redirects to the static PDF; slug is
+  validated against a fixed edition list, not arbitrary input)
+- Add page-view tracking via POST /api/kenali-kami/track-view
+- Add hidden /kenali-kami/stats page (not linked from any navigation)
+  showing aggregate page views and per-edition download counts
+- Add KenaliKamiMetric Prisma model (generic key/count counter) and
+  its migration
+- Add docs/Plan/branding-almuhajirin with character analysis and
+  marketing strategy for the channel
+
+---
+
 ## 2026-03-06 17:42:09
 
 feat(masjid): update TV Ramadhan dashboard data and display

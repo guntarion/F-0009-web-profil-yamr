@@ -2038,3 +2038,19 @@ model EventTenant {
   @@index([createdAt])
   @@map("event_tenants")
 }
+
+// ===========================================
+// KENALI KAMI (Muha & Irin branding channel)
+// ===========================================
+
+// Generic counter store for "Kenali Kami" page views and magazine downloads.
+// `key` is validated against a fixed allowlist server-side (see src/app/api/kenali-kami),
+// so this table never grows from arbitrary/unvalidated client input.
+model KenaliKamiMetric {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  count     Int      @default(0)
+  updatedAt DateTime @updatedAt
+
+  @@map("kenali_kami_metrics")
+}
