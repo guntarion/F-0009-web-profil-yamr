@@ -8,7 +8,6 @@ import {
   Building2,
   Users,
   Heart,
-  BookOpen,
   GraduationCap,
   Baby,
   HandHeart,
@@ -18,6 +17,10 @@ import {
   Phone,
   Mail,
   ExternalLink,
+  Landmark,
+  Eye,
+  Briefcase,
+  Award,
 } from 'lucide-react';
 
 export default function LandingPage() {
@@ -72,19 +75,82 @@ export default function LandingPage() {
     },
   ];
 
-  const allUnits = [
-    { name: 'Ketakmiran Masjid', icon: Building2 },
-    { name: 'Daycare', icon: Baby },
-    { name: 'KBTK', icon: GraduationCap },
-    { name: 'TPQ', icon: BookOpen },
-    { name: 'Remas Cilik', icon: Users },
-    { name: 'Kemuslimatan', icon: Heart },
-    { name: 'LAZMU', icon: HandHeart },
-    { name: 'Poliklinik', icon: Heart },
-    { name: 'Ambulans', icon: Heart },
-    { name: 'Perawatan Jenazah', icon: Heart },
-    { name: 'Kolam Renang', icon: Users },
-    { name: 'Usaha & Pengadaan', icon: Building2 },
+  // Struktur periode 2027-2031 (bagan organisasi 17 Desember 2026)
+  const organs = [
+    {
+      icon: Landmark,
+      name: 'Pembina',
+      description: 'Mengangkat dan memberhentikan Pengurus dan Pengawas, mengesahkan program kerja dan RAPB tahunan, serta menetapkan kebijakan umum yayasan.',
+    },
+    {
+      icon: Eye,
+      name: 'Pengawas',
+      description: 'Mengawasi dan menasihati Pengurus, memeriksa pembukuan, serta mengevaluasi program dan melaporkannya kepada Pembina.',
+    },
+    {
+      icon: Briefcase,
+      name: 'Pengurus',
+      description: 'Dipimpin Ketua Pengurus bersama Bendahara dan Sekretaris, menjalankan program yayasan melalui tiga bidang dan unit-unit kesekretariatan.',
+    },
+    {
+      icon: Award,
+      name: 'Badan Wakaf',
+      description: 'Badan baru pada periode 2027–2031 yang menangani perwakafan yayasan.',
+    },
+  ];
+
+  const bidangList = [
+    {
+      icon: Building2,
+      name: 'Bidang Keagamaan',
+      color: 'bg-[#00BCD4]',
+      units: ['Ketakmiran Masjid', 'Remas / Amal', 'Kemuslimahan', 'KBIH'],
+    },
+    {
+      icon: GraduationCap,
+      name: 'Bidang Pendidikan',
+      color: 'bg-[#4CAF50]',
+      units: ['KB (Kelompok Bermain)', 'TK', 'Daycare', 'TPQ'],
+    },
+    {
+      icon: HandHeart,
+      name: 'Bidang Kemanusiaan dan Sosial',
+      color: 'bg-[#FFB300]',
+      units: ['LAZ Muhajirin', 'Ambulans', 'Perawatan Jenazah', 'Poliklinik'],
+    },
+    {
+      icon: Users,
+      name: 'Kesekretariatan dan Umum',
+      color: 'bg-[#9C27B0]',
+      units: [
+        'Penjamin Mutu dan HRD',
+        'Maintenance',
+        'Teknik Pembangunan',
+        'Usaha',
+        'Pengadaan',
+        'Humas dan Publikasi Medsos',
+        'Kebersihan dan Keamanan',
+      ],
+    },
+  ];
+
+  // Ringkasan kepengurusan 2022-2026 (LPJ 2022-2026, angka menurut laporan unit)
+  const highlights = [
+    { value: '243', label: 'anak mengikuti Khitan Ceria (2023–2026)' },
+    { value: '4', label: 'penggalangan donasi bencana oleh LAZ (Cianjur, Turki, Semeru, NTT)' },
+    { value: '45', label: 'santri TPQ pada 2025/2026, naik dari 30 pada 2022/2023' },
+    { value: '36', label: 'edisi Buletin Shuhufi (April 2022–Juni 2025)' },
+    { value: '89', label: 'dokumen Pedoman Tata Kelola dan SOP' },
+    { value: '2022', label: 'tahun Daycare Al Muhajirin Rewwin dibuka resmi (1 Desember)' },
+  ];
+
+  const achievements = [
+    'KBTK Al Zaitun resmi berganti nama menjadi KBTK Al Muhajirin Rewwin, menyatukan identitas sekolah dengan yayasan dan Daycare.',
+    'Daycare Al Muhajirin Rewwin berdiri pada 2022 dan menjadi jalur masuk dua arah dengan KBTK.',
+    'Status hukum wakaf diperkuat melalui Akta Ikrar Wakaf dan pelatihan sertifikasi nazhir.',
+    'Layanan baru: Poli Gigi (2026), Khitan Ceria, senam air lansia, serta Run-Madan dan futsal antar masjid menyambut Ramadhan 2026.',
+    'Pencatatan Qurban didigitalkan dari penyembelihan sampai pelaporan, dan situs unit KBTK, Daycare, dan Ketakmiran tayang.',
+    'Cara kerja dirapikan lewat Pedoman Tata Kelola, SOP, dan perjanjian kerja tertulis.',
   ];
 
   return (
@@ -114,7 +180,7 @@ export default function LandingPage() {
 
               <p className="text-lg md:text-xl text-white/90 mb-8 leading-relaxed">
                 Lembaga sosial keagamaan yang menaungi berbagai unit bidang <strong>keagamaan</strong>,
-                <strong> pendidikan</strong>, dan <strong>kemanusiaan</strong> untuk kesejahteraan umat.
+                <strong> pendidikan</strong>, serta <strong>kemanusiaan dan sosial</strong> untuk kesejahteraan umat.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4">
@@ -155,7 +221,7 @@ export default function LandingPage() {
       </section>
 
       {/* Quick Info Bar */}
-      <section className="py-6 bg-gradient-to-r from-[#B2EBF2] via-[#80DEEA] to-[#B2EBF2]">
+      <section id="contact" className="py-6 bg-gradient-to-r from-[#B2EBF2] via-[#80DEEA] to-[#B2EBF2]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap justify-center items-center gap-6 text-[#006064]">
             <div className="flex items-center space-x-2">
@@ -177,7 +243,7 @@ export default function LandingPage() {
       </section>
 
       {/* About Section */}
-      <section className="py-20 bg-white">
+      <section id="about" className="py-20 bg-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center">
             <div className="inline-flex items-center space-x-2 bg-[#00BCD4]/10 text-[#006064] px-4 py-2 rounded-full mb-6">
@@ -192,19 +258,17 @@ export default function LandingPage() {
             <p className="text-gray-600 text-lg leading-relaxed mb-8">
               Yayasan Al Muhajirin Rewwin berkedudukan di Jl. Rajawali No. 207, RT 11, RW 06
               Desa Kepuh Kiriman, Kecamatan Waru, Kabupaten Sidoarjo, Provinsi Jawa Timur.
-              Kami menaungi berbagai unit yang bergerak di bidang keagamaan, pendidikan, sosial,
-              dan kemanusiaan untuk kesejahteraan umat.
+              Kami menaungi berbagai unit yang bergerak di bidang keagamaan, pendidikan,
+              kemanusiaan dan sosial, serta kesekretariatan dan umum untuk kesejahteraan umat.
             </p>
 
-            {/* Unit Overview Grid */}
-            <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 mt-12">
-              {allUnits.map((unit, index) => (
-                <div
-                  key={index}
-                  className="p-4 rounded-xl bg-gray-50 hover:bg-[#00BCD4]/10 transition-colors group"
-                >
-                  <unit.icon className="h-6 w-6 text-[#00BCD4] mx-auto mb-2 group-hover:text-[#006064] transition-colors" />
-                  <p className="text-xs font-medium text-gray-700 group-hover:text-[#006064] transition-colors">{unit.name}</p>
+            {/* Organ Yayasan */}
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-12 text-left">
+              {organs.map((organ) => (
+                <div key={organ.name} className="p-5 rounded-xl bg-gray-50 hover:bg-[#00BCD4]/10 transition-colors group">
+                  <organ.icon className="h-6 w-6 text-[#00BCD4] mb-3 group-hover:text-[#006064] transition-colors" />
+                  <h3 className="font-bold text-gray-900 mb-1">{organ.name}</h3>
+                  <p className="text-sm text-gray-600 leading-relaxed">{organ.description}</p>
                 </div>
               ))}
             </div>
@@ -224,7 +288,7 @@ export default function LandingPage() {
               Unit-Unit Yayasan Al Muhajirin
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              Berbagai unit yang melayani umat dalam bidang keagamaan, pendidikan, dan kemanusiaan
+              Berbagai unit yang melayani umat dalam bidang keagamaan, pendidikan, serta kemanusiaan dan sosial
             </p>
           </div>
 
@@ -291,50 +355,74 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Mission Section */}
+      {/* Bidang Section */}
       <section className="py-20 bg-gradient-to-br from-[#006064] to-[#00838F]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto text-center text-white">
-            <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm text-white px-4 py-2 rounded-full mb-6">
-              <Heart className="h-5 w-5" />
-              <span className="text-sm font-medium">Misi Kami</span>
+          <div className="max-w-6xl mx-auto text-white">
+            <div className="text-center">
+              <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm text-white px-4 py-2 rounded-full mb-6">
+                <Heart className="h-5 w-5" />
+                <span className="text-sm font-medium">Struktur Kepengurusan 2027–2031</span>
+              </div>
+
+              <h2 className="text-3xl md:text-4xl font-bold mb-12">
+                Bidang dan Unit Yayasan
+              </h2>
             </div>
 
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              Bidang Kegiatan Yayasan
-            </h2>
-
-            <div className="grid md:grid-cols-3 gap-8 mt-12">
-              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6">
-                <div className="w-12 h-12 rounded-xl bg-[#00BCD4] flex items-center justify-center mx-auto mb-4">
-                  <Building2 className="h-6 w-6 text-white" />
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {bidangList.map((bidang) => (
+                <div key={bidang.name} className="bg-white/10 backdrop-blur-sm rounded-2xl p-6">
+                  <div className={`w-12 h-12 rounded-xl ${bidang.color} flex items-center justify-center mb-4`}>
+                    <bidang.icon className="h-6 w-6 text-white" />
+                  </div>
+                  <h3 className="text-xl font-bold mb-3">{bidang.name}</h3>
+                  <ul className="space-y-1 text-[#B2EBF2] text-sm">
+                    {bidang.units.map((unit) => (
+                      <li key={unit}>• {unit}</li>
+                    ))}
+                  </ul>
                 </div>
-                <h3 className="text-xl font-bold mb-2">Keagamaan</h3>
-                <p className="text-[#B2EBF2] text-sm">
-                  Ketakmiran Masjid, Remas Cilik, Kemuslimatan, dan kegiatan dakwah lainnya
-                </p>
-              </div>
-
-              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6">
-                <div className="w-12 h-12 rounded-xl bg-[#4CAF50] flex items-center justify-center mx-auto mb-4">
-                  <GraduationCap className="h-6 w-6 text-white" />
-                </div>
-                <h3 className="text-xl font-bold mb-2">Pendidikan & Sosial</h3>
-                <p className="text-[#B2EBF2] text-sm">
-                  Daycare, KBTK, TPQ untuk pendidikan generasi berakhlak mulia
-                </p>
-              </div>
-
-              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6">
-                <div className="w-12 h-12 rounded-xl bg-[#FFB300] flex items-center justify-center mx-auto mb-4">
-                  <HandHeart className="h-6 w-6 text-white" />
-                </div>
-                <h3 className="text-xl font-bold mb-2">Kemanusiaan</h3>
-                <p className="text-[#B2EBF2] text-sm">
-                  LAZMU, Ambulans, Perawatan Jenazah, dan Poliklinik untuk pelayanan umat
-                </p>
-              </div>
+              ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Perjalanan 2022-2026 */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-12">
+              <div className="inline-flex items-center space-x-2 bg-[#FFB300]/10 text-[#FF8F00] px-4 py-2 rounded-full mb-6">
+                <Award className="h-5 w-5" />
+                <span className="text-sm font-medium">Perjalanan 2022–2026</span>
+              </div>
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                Lima Tahun Melayani Umat
+              </h2>
+              <p className="text-gray-600 max-w-2xl mx-auto">
+                Ringkasan Laporan Pertanggungjawaban Pengurus periode 2022–2026. Angka bersumber dari laporan unit masing-masing.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-12">
+              {highlights.map((item) => (
+                <div key={item.label} className="rounded-2xl bg-gray-50 p-6 text-center">
+                  <p className="text-4xl font-bold text-[#006064] mb-2">{item.value}</p>
+                  <p className="text-sm text-gray-600 leading-snug">{item.label}</p>
+                </div>
+              ))}
+            </div>
+
+            <ul className="grid md:grid-cols-2 gap-4">
+              {achievements.map((text) => (
+                <li key={text} className="flex items-start space-x-3 rounded-xl border border-gray-100 p-4">
+                  <span className="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-[#00BCD4]"></span>
+                  <span className="text-gray-700 text-sm leading-relaxed">{text}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
