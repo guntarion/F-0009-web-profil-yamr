@@ -365,7 +365,7 @@ export default function LandingPage() {
                 <span className="text-sm font-medium">Struktur Kepengurusan 2027–2031</span>
               </div>
 
-              <h2 className="text-3xl md:text-4xl font-bold mb-12">
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-12">
                 Bidang dan Unit Yayasan
               </h2>
             </div>
@@ -376,7 +376,7 @@ export default function LandingPage() {
                   <div className={`w-12 h-12 rounded-xl ${bidang.color} flex items-center justify-center mb-4`}>
                     <bidang.icon className="h-6 w-6 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold mb-3">{bidang.name}</h3>
+                  <h3 className="text-xl font-bold text-white mb-3">{bidang.name}</h3>
                   <ul className="space-y-1 text-[#B2EBF2] text-sm">
                     {bidang.units.map((unit) => (
                       <li key={unit}>• {unit}</li>
