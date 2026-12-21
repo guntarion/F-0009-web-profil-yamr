@@ -1,0 +1,85 @@
+/*
+ * Motion UI Kit — supporting CSS for src/components/motion/*.
+ * Everything here is prefixed `mk-` to stay collision-free with the rest of the app.
+ * See docs/guide-for-claude-code/motion-visual-guide.md for the full catalog and usage.
+ */
+
+.mk-aurora {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 620px;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.mk-aurora i {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.7;
+}
+.mk-aurora::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, hsl(var(--background)) 100%);
+}
+
+.mk-glass {
+  background: hsl(var(--background) / 0.72);
+  backdrop-filter: saturate(1.6) blur(16px);
+  -webkit-backdrop-filter: saturate(1.6) blur(16px);
+}
+
+.mk-grad-text {
+  background: linear-gradient(92deg, #00BCD4, #C9A24B);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mk-marquee-track {
+  animation: mk-marquee 30s linear infinite;
+}
+.mk-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.mk-spotlight {
+  position: relative;
+  --mk-x: 50%;
+  --mk-y: 50%;
+}
+.mk-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(320px circle at var(--mk-x) var(--mk-y), rgba(0, 188, 212, 0.18), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.mk-spotlight:hover::before {
+  opacity: 1;
+}
+
+.mk-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.mk-no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* Respect the user's reduced-motion preference: no ambient looping animation. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-mk-drift,
+  .animate-mk-shine,
+  .animate-mk-marquee,
+  .animate-mk-blink,
+  .animate-mk-float,
+  .animate-mk-spin-slow,
+  .mk-marquee-track {
+    animation: none !important;
+  }
+}

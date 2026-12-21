@@ -32,6 +32,12 @@ const config: Config = {
   			'30': '30px'
   		},
   		colors: {
+  			brand: {
+  				DEFAULT: '#00BCD4',
+  				deep: '#006064',
+  				mid: '#00838F',
+  				gold: '#C9A24B'
+  			},
   			cyan: {
   				'500': 'var(--color-primary)',
   				'600': 'var(--color-primary)',
@@ -94,6 +100,12 @@ const config: Config = {
   			}
   		},
   		keyframes: {
+  			'mk-drift': { to: { transform: 'translate3d(40px, 30px, 0) scale(1.08)' } },
+  			'mk-shine': { from: { transform: 'translateX(-150%) skewX(-18deg)' }, to: { transform: 'translateX(250%) skewX(-18deg)' } },
+  			'mk-marquee': { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
+  			'mk-blink': { '0%, 49%': { opacity: '1' }, '50%, 100%': { opacity: '0' } },
+  			'mk-float': { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-14px)' } },
+  			'mk-spin-slow': { to: { transform: 'rotate(360deg)' } },
   			'accordion-down': {
   				from: {
   					height: '0'
@@ -112,6 +124,12 @@ const config: Config = {
   			}
   		},
   		animation: {
+  			'mk-drift': 'mk-drift 18s ease-in-out infinite alternate',
+  			'mk-shine': 'mk-shine 3.2s ease-in-out infinite',
+  			'mk-marquee': 'mk-marquee 30s linear infinite',
+  			'mk-blink': 'mk-blink 1s step-end infinite',
+  			'mk-float': 'mk-float 6s ease-in-out infinite',
+  			'mk-spin-slow': 'mk-spin-slow 60s linear infinite',
   			'accordion-down': 'accordion-down 0.2s ease-out',
   			'accordion-up': 'accordion-up 0.2s ease-out'
   		}

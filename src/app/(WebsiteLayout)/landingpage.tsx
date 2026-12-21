@@ -22,6 +22,7 @@ import {
   Briefcase,
   Award,
 } from 'lucide-react';
+import { ScrollReveal, SpotlightCard, CountUp } from '@/components/motion';
 
 export default function LandingPage() {
   const handleWhatsAppClick = () => {
@@ -159,22 +160,28 @@ export default function LandingPage() {
       <section className="relative min-h-[90vh] flex items-center bg-gradient-to-br from-[#006064] via-[#00838F] to-[#00BCD4]">
         {/* Decorative Pattern */}
         <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 left-10 w-64 h-64 border-2 border-white rounded-full"></div>
-          <div className="absolute bottom-20 right-10 w-96 h-96 border-2 border-white rounded-full"></div>
+          <div className="absolute top-20 left-10 w-64 h-64 border-2 border-white rounded-full animate-mk-float"></div>
+          <div className="absolute bottom-20 right-10 w-96 h-96 border-2 border-white rounded-full animate-mk-float [animation-delay:-3s]"></div>
           <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-white rounded-full"></div>
+        </div>
+        {/* Cahaya melayang */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute -top-24 -left-16 w-[420px] h-[420px] rounded-full bg-[#00BCD4]/30 blur-3xl animate-mk-drift"></div>
+          <div className="absolute bottom-[-80px] right-[8%] w-[380px] h-[380px] rounded-full bg-[#C9A24B]/25 blur-3xl animate-mk-drift [animation-delay:-8s]"></div>
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/10 to-transparent"></div>
         </div>
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm text-white px-4 py-2 rounded-full mb-6">
+            <ScrollReveal y={24}>
+              <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm text-white px-4 py-2 rounded-full mb-6 border border-white/20">
                 <MapPin className="h-5 w-5" />
                 <span className="text-sm font-medium">Rewwin, Waru, Sidoarjo</span>
               </div>
 
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
                 Yayasan
-                <span className="block text-[#80DEEA]">Al Muhajirin</span>
+                <span className="block bg-gradient-to-r from-[#80DEEA] via-white to-[#E6C77A] bg-clip-text text-transparent">Al Muhajirin</span>
                 <span className="text-3xl md:text-4xl font-normal">Rewwin</span>
               </h1>
 
@@ -199,10 +206,11 @@ export default function LandingPage() {
                   <ArrowRight className="h-5 w-5" />
                 </a>
               </div>
-            </div>
+            </ScrollReveal>
 
             <div className="relative hidden lg:flex justify-center">
-              <div className="relative w-96 h-96">
+              <div className="relative w-96 h-96 animate-mk-float">
+                <div className="absolute -inset-6 rounded-full border border-dashed border-white/30 animate-mk-spin-slow"></div>
                 <div className="absolute inset-0 bg-white/10 backdrop-blur-sm rounded-full"></div>
                 <div className="absolute inset-4 rounded-full shadow-2xl">
                   <Image
@@ -264,12 +272,14 @@ export default function LandingPage() {
 
             {/* Organ Yayasan */}
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-12 text-left">
-              {organs.map((organ) => (
-                <div key={organ.name} className="p-5 rounded-xl bg-gray-50 hover:bg-[#00BCD4]/10 transition-colors group">
+              {organs.map((organ, i) => (
+                <ScrollReveal key={organ.name} delayMs={i * 90}>
+                <SpotlightCard className="h-full rounded-xl bg-gray-50 border border-gray-100 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 p-5 group">
                   <organ.icon className="h-6 w-6 text-[#00BCD4] mb-3 group-hover:text-[#006064] transition-colors" />
                   <h3 className="font-bold text-gray-900 mb-1">{organ.name}</h3>
                   <p className="text-sm text-gray-600 leading-relaxed">{organ.description}</p>
-                </div>
+                </SpotlightCard>
+                </ScrollReveal>
               ))}
             </div>
           </div>
@@ -294,9 +304,9 @@ export default function LandingPage() {
 
           <div className="grid md:grid-cols-2 gap-8">
             {featuredUnits.map((unit, index) => (
+              <ScrollReveal key={index} delayMs={(index % 2) * 120}>
               <div
-                key={index}
-                className="bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-2xl transition-all duration-300"
+                className="h-full bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-2xl hover:-translate-y-2 transition-all duration-300"
               >
                 <div className={`h-2 bg-gradient-to-r ${unit.color}`}></div>
                 <div className="p-8">
@@ -350,14 +360,19 @@ export default function LandingPage() {
                   </div>
                 </div>
               </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* Bidang Section */}
-      <section className="py-20 bg-gradient-to-br from-[#006064] to-[#00838F]">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden py-20 bg-gradient-to-br from-[#006064] to-[#00838F]">
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <div className="absolute -top-20 right-[-60px] w-[360px] h-[360px] rounded-full bg-[#00BCD4]/25 blur-3xl animate-mk-drift"></div>
+          <div className="absolute bottom-[-90px] left-[-40px] w-[320px] h-[320px] rounded-full bg-[#C9A24B]/20 blur-3xl animate-mk-drift [animation-delay:-9s]"></div>
+        </div>
+        <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto text-white">
             <div className="text-center">
               <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm text-white px-4 py-2 rounded-full mb-6">
@@ -371,8 +386,9 @@ export default function LandingPage() {
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {bidangList.map((bidang) => (
-                <div key={bidang.name} className="bg-white/10 backdrop-blur-sm rounded-2xl p-6">
+              {bidangList.map((bidang, i) => (
+                <ScrollReveal key={bidang.name} delayMs={i * 100}>
+                <div className="h-full bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:bg-white/15 hover:-translate-y-1 transition-all duration-300">
                   <div className={`w-12 h-12 rounded-xl ${bidang.color} flex items-center justify-center mb-4`}>
                     <bidang.icon className="h-6 w-6 text-white" />
                   </div>
@@ -383,6 +399,7 @@ export default function LandingPage() {
                     ))}
                   </ul>
                 </div>
+                </ScrollReveal>
               ))}
             </div>
           </div>
@@ -407,22 +424,28 @@ export default function LandingPage() {
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-12">
-              {highlights.map((item) => (
-                <div key={item.label} className="rounded-2xl bg-gray-50 p-6 text-center">
-                  <p className="text-4xl font-bold text-[#006064] mb-2">{item.value}</p>
+              {highlights.map((item, i) => (
+                <ScrollReveal key={item.label} delayMs={i * 80}>
+                <div className="h-full rounded-2xl bg-gray-50 border border-gray-100 p-6 text-center hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                  <p className="text-4xl font-bold bg-gradient-to-r from-[#006064] to-[#00BCD4] bg-clip-text text-transparent mb-2">
+                    {item.value === '2022' ? item.value : <CountUp value={Number(item.value)} />}
+                  </p>
                   <p className="text-sm text-gray-600 leading-snug">{item.label}</p>
                 </div>
+                </ScrollReveal>
               ))}
             </div>
 
-            <ul className="grid md:grid-cols-2 gap-4">
-              {achievements.map((text) => (
-                <li key={text} className="flex items-start space-x-3 rounded-xl border border-gray-100 p-4">
+            <div className="grid md:grid-cols-2 gap-4">
+              {achievements.map((text, i) => (
+                <ScrollReveal key={text} delayMs={(i % 2) * 90}>
+                <div className="flex h-full items-start space-x-3 rounded-xl border border-gray-100 p-4 hover:border-[#00BCD4]/40 hover:bg-[#00BCD4]/5 transition-colors">
                   <span className="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-[#00BCD4]"></span>
                   <span className="text-gray-700 text-sm leading-relaxed">{text}</span>
-                </li>
+                </div>
+                </ScrollReveal>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
       </section>
