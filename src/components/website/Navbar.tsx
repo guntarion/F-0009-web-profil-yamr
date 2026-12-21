@@ -121,7 +121,7 @@ export function Navbar() {
           <div className="flex h-20 justify-between items-center">
             {/* Logo */}
             <Link href="/" className="flex items-center space-x-3">
-              <div className="relative w-12 h-12 rounded-xl overflow-hidden shadow-md flex-shrink-0 bg-gradient-to-br from-[#00BCD4] to-[#006064] p-1">
+              <div className="relative w-14 h-14 flex-shrink-0">
                 <Image
                   src="/images/Logo-YAMR.png"
                   alt="Logo Yayasan Al Muhajirin"
