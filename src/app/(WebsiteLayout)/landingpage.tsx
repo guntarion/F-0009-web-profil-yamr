@@ -202,14 +202,14 @@ export default function LandingPage() {
             </div>
 
             <div className="relative hidden lg:flex justify-center">
-              <div className="relative w-80 h-80">
+              <div className="relative w-96 h-96">
                 <div className="absolute inset-0 bg-white/10 backdrop-blur-sm rounded-full"></div>
-                <div className="absolute inset-4 bg-white rounded-full shadow-2xl flex items-center justify-center p-8">
+                <div className="absolute inset-4 rounded-full shadow-2xl">
                   <Image
-                    src="/images/Logo-YAMR.png"
-                    alt="Logo Yayasan Al Muhajirin"
-                    width={250}
-                    height={250}
+                    src="/images/Logo-Circle-YAMR.png"
+                    alt="Logo Yayasan Al Muhajirin Rewwin"
+                    fill
+                    sizes="352px"
                     className="object-contain"
                     priority
                   />
