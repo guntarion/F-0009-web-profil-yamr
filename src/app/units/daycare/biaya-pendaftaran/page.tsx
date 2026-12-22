@@ -27,6 +27,17 @@ import {
   GraduationCap,
   Heart
 } from 'lucide-react';
+import { ScrollReveal } from '@/components/motion';
+
+/** Pembatas lengkung antar-section; warna mengikuti `text-*` dari induk. */
+function WaveDivider({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className={`pointer-events-none block w-full h-10 md:h-16 ${className}`} aria-hidden>
+      <path d="M0,44 C240,92 480,4 720,32 C960,60 1200,92 1440,40 L1440,80 L0,80 Z" fill="currentColor" />
+    </svg>
+  );
+}
+const GRADIENT_HEADING = 'bg-gradient-to-r from-brand-deep via-brand-mid to-brand bg-clip-text text-transparent';
 
 /**
  * Biaya & Pendaftaran page for Daycare Al Muhajirin Rewwin
@@ -171,7 +182,7 @@ export default function BiayaPendaftaranPage() {
         { name: "Mandiri", account: "0987654321", holder: "Yayasan Al Muhajirin Rewwin" },
         { name: "BRI", account: "5678901234", holder: "Yayasan Al Muhajirin Rewwin" }
       ] as { name: string; account: string; holder: string }[],
-      icon: <Building className="h-6 w-6 text-blue-600" />
+      icon: <Building className="h-6 w-6 text-brand-mid" />
     },
     {
       category: "E-Wallet",
@@ -180,7 +191,7 @@ export default function BiayaPendaftaranPage() {
         { name: "OVO", info: "Nomor terdaftar di administrasi" },
         { name: "DANA", info: "Link pembayaran via WhatsApp" }
       ] as { name: string; info: string }[],
-      icon: <Smartphone className="h-6 w-6 text-green-600" />
+      icon: <Smartphone className="h-6 w-6 text-brand-mid" />
     },
     {
       category: "Cash",
@@ -189,7 +200,7 @@ export default function BiayaPendaftaranPage() {
         { name: "Waktu", info: "Senin-Jumat 08.00-16.00 WIB" },
         { name: "Bukti", info: "Kwitansi pembayaran resmi" }
       ] as { name: string; info: string }[],
-      icon: <Banknote className="h-6 w-6 text-purple-600" />
+      icon: <Banknote className="h-6 w-6 text-brand-mid" />
     }
   ];
 
@@ -241,7 +252,7 @@ export default function BiayaPendaftaranPage() {
         "Kartu Vaksinasi/Imunisasi (fotocopy)",
         "Surat Keterangan Sehat dari dokter"
       ],
-      icon: <Baby className="h-6 w-6 text-blue-600" />
+      icon: <Baby className="h-6 w-6 text-brand-mid" />
     },
     {
       category: "Untuk Orang Tua",
@@ -252,7 +263,7 @@ export default function BiayaPendaftaranPage() {
         "Alamat Lengkap tempat tinggal dan kerja",
         "Form Persetujuan yang sudah ditandatangani"
       ],
-      icon: <Users className="h-6 w-6 text-green-600" />
+      icon: <Users className="h-6 w-6 text-brand-mid" />
     },
     {
       category: "Informasi Kesehatan",
@@ -388,46 +399,56 @@ export default function BiayaPendaftaranPage() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-green-50 via-blue-50 to-purple-50 py-20 md:py-32">
-        <div className="absolute inset-0 bg-white/70"></div>
-        <div className="relative container mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden bg-gradient-to-b from-brand-deep to-[#004D52] pt-20 pb-28 md:pt-28 md:pb-36">
+        <div className="absolute inset-0 pointer-events-none" aria-hidden>
+          <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0)', backgroundSize: '28px 28px' }} />
+          <div className="absolute -top-20 -left-16 w-[320px] h-[320px] rounded-full blur-3xl bg-brand/25 animate-mk-drift" />
+          <div className="absolute -bottom-24 -right-16 w-[320px] h-[320px] rounded-full blur-3xl bg-brand-gold/25 animate-mk-drift" style={{ animationDelay: '-8s' }} />
+          <div className="absolute top-8 right-10 w-48 h-48 border border-white/15 rounded-full animate-mk-spin-slow hidden sm:block" />
+        </div>
+        <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-4xl mx-auto">
-            <Badge className="mb-6 bg-green-100 text-green-800 px-6 py-2">💰 Investasi Terbaik untuk Masa Depan</Badge>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-8">
+            <ScrollReveal><div className="mx-auto mb-6 h-1 w-16 rounded-full bg-brand-gold" /></ScrollReveal>
+            <Badge className="mb-6 bg-white/10 text-white border border-white/30 hover:bg-white/20 px-6 py-2">💰 Investasi Terbaik untuk Masa Depan</Badge>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-8 leading-tight">
               Investasi Terbaik untuk{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-blue-600">
+              <span className="text-[#F3D58A]">
                 Masa Depan
               </span>{' '}
               Buah Hati dengan Harga Terjangkau
             </h1>
-            <p className="text-xl text-gray-600 leading-relaxed">
-              Kami berkomitmen memberikan layanan premium dengan harga yang fair dan transparan. 
+            <p className="text-lg md:text-xl text-[#B2EBF2] leading-relaxed">
+              Kami berkomitmen memberikan layanan premium dengan harga yang fair dan transparan.
               Tidak ada biaya tersembunyi - semua sudah termasuk dalam paket yang Anda pilih.
             </p>
           </div>
         </div>
+        <div className="absolute bottom-0 inset-x-0 text-white" aria-hidden><WaveDivider /></div>
       </section>
 
       {/* Cost Calculator */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Kalkulator Biaya untuk Perencanaan yang Tepat
-            </h2>
-            <p className="text-xl text-gray-600">
-              Hitung estimasi investasi untuk program yang sesuai kebutuhan keluarga Anda
-            </p>
-          </div>
+      <section className="relative overflow-hidden py-20 md:py-24 bg-white">
+        <div className="absolute -top-24 -right-24 w-[360px] h-[360px] rounded-full blur-3xl bg-brand/10 pointer-events-none" aria-hidden />
+        <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center mb-16">
+              <h2 className={`text-3xl md:text-4xl font-bold pb-1 mb-4 ${GRADIENT_HEADING}`}>
+                Kalkulator Biaya untuk Perencanaan yang Tepat
+              </h2>
+              <p className="text-lg md:text-xl text-gray-600">
+                Hitung estimasi investasi untuk program yang sesuai kebutuhan keluarga Anda
+              </p>
+            </div>
+          </ScrollReveal>
 
           <div className="max-w-4xl mx-auto">
-            <Card className="border-0 shadow-2xl">
-              <CardHeader className="bg-gradient-to-r from-green-600 to-blue-600 text-white">
-                <CardTitle className="text-2xl flex items-center space-x-2">
+            <Card className="border-0 shadow-2xl overflow-hidden">
+              <CardHeader className="bg-gradient-to-r from-brand-deep to-brand-mid text-white">
+                <CardTitle className="text-2xl flex items-center space-x-2 text-white">
                   <Calculator className="h-6 w-6" />
                   <span>Simulasi Biaya Daycare Al Muhajirin</span>
                 </CardTitle>
-                <CardDescription className="text-green-100">
+                <CardDescription className="text-[#B2EBF2]">
                   Masukkan detail untuk mendapatkan kalkulasi biaya yang akurat
                 </CardDescription>
               </CardHeader>
@@ -506,7 +527,7 @@ export default function BiayaPendaftaranPage() {
 
                     <Button 
                       onClick={calculateCost}
-                      className="w-full bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-white py-3 text-lg"
+                      className="w-full bg-gradient-to-r from-brand-deep to-brand-mid hover:from-[#004D52] hover:to-brand-deep text-white py-3 text-lg shadow-md hover:shadow-xl transition-all duration-300"
                     >
                       <Calculator className="mr-2 h-5 w-5" />
                       Hitung Biaya
@@ -515,33 +536,33 @@ export default function BiayaPendaftaranPage() {
                 </div>
 
                 {calculatedCost && (
-                  <div className="mt-8 p-6 bg-gradient-to-br from-green-50 to-blue-50 rounded-2xl">
+                  <div className="mt-8 p-6 bg-gradient-to-br from-[#E0F7FA] to-[#F3FAFB] rounded-2xl border border-[#B2EBF2]">
                     <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">Hasil Kalkulasi Biaya</h3>
                     <div className="grid md:grid-cols-2 gap-6">
                       <div className="space-y-4">
                         <div className="flex justify-between items-center p-3 bg-white rounded-lg">
                           <span className="font-medium text-gray-700">Biaya Pendaftaran:</span>
-                          <span className="font-bold text-green-600">{formatCurrency(calculatedCost.registrationFee)}</span>
+                          <span className="font-bold text-brand-mid">{formatCurrency(calculatedCost.registrationFee)}</span>
                         </div>
                         <div className="flex justify-between items-center p-3 bg-white rounded-lg">
                           <span className="font-medium text-gray-700">Uang Pangkal:</span>
-                          <span className="font-bold text-blue-600">{formatCurrency(calculatedCost.entryFee)}</span>
+                          <span className="font-bold text-brand-mid">{formatCurrency(calculatedCost.entryFee)}</span>
                         </div>
                         <div className="flex justify-between items-center p-3 bg-white rounded-lg">
                           <span className="font-medium text-gray-700">Uang Kegiatan:</span>
-                          <span className="font-bold text-purple-600">{formatCurrency(calculatedCost.activityFee)}</span>
+                          <span className="font-bold text-brand-mid">{formatCurrency(calculatedCost.activityFee)}</span>
                         </div>
                       </div>
                       <div className="space-y-4">
                         <div className="flex justify-between items-center p-3 bg-white rounded-lg">
                           <span className="font-medium text-gray-700">Total Biaya Awal:</span>
-                          <span className="font-bold text-orange-600">{formatCurrency(calculatedCost.totalInitial)}</span>
+                          <span className="font-bold text-[#8A6A1F]">{formatCurrency(calculatedCost.totalInitial)}</span>
                         </div>
                         <div className="flex justify-between items-center p-3 bg-white rounded-lg">
                           <span className="font-medium text-gray-700">Biaya Bulanan:</span>
-                          <span className="font-bold text-indigo-600">{formatCurrency(calculatedCost.monthlyFee)}</span>
+                          <span className="font-bold text-brand-deep">{formatCurrency(calculatedCost.monthlyFee)}</span>
                         </div>
-                        <div className="flex justify-between items-center p-4 bg-gradient-to-r from-green-600 to-blue-600 text-white rounded-lg">
+                        <div className="flex justify-between items-center p-4 bg-gradient-to-r from-brand-deep to-brand-mid text-white rounded-lg">
                           <span className="font-bold text-lg">Total {calculatedCost.period} Bulan:</span>
                           <span className="font-bold text-2xl">{formatCurrency(calculatedCost.totalPeriod)}</span>
                         </div>
@@ -549,8 +570,8 @@ export default function BiayaPendaftaranPage() {
                     </div>
                     
                     {calculatedCost.numChildren > 1 && (
-                      <div className="mt-4 p-4 bg-yellow-100 rounded-lg">
-                        <p className="text-yellow-800 font-medium">
+                      <div className="mt-4 p-4 bg-[#FFF6DD] border border-brand-gold/40 rounded-lg">
+                        <p className="text-[#8A6A1F] font-medium">
                           💡 Family Package: Diskon sudah diterapkan untuk anak ke-2 dan seterusnya!
                         </p>
                       </div>
@@ -564,32 +585,35 @@ export default function BiayaPendaftaranPage() {
       </section>
 
       {/* Detailed Pricing Tables */}
-      <section className="py-20 bg-gray-50">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Rincian Lengkap Semua Paket Layanan
-            </h2>
-            <p className="text-xl text-gray-600">
-              Transparansi penuh untuk setiap komponen biaya
-            </p>
-          </div>
+      <section className="relative overflow-hidden py-20 md:py-24 bg-gradient-to-b from-[#F3FAFB] to-white">
+        <div className="absolute top-20 -left-24 w-[340px] h-[340px] rounded-full blur-3xl bg-brand/10 pointer-events-none" aria-hidden />
+        <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center mb-16">
+              <h2 className={`text-3xl md:text-4xl font-bold pb-1 mb-4 ${GRADIENT_HEADING}`}>
+                Rincian Lengkap Semua Paket Layanan
+              </h2>
+              <p className="text-lg md:text-xl text-gray-600">
+                Transparansi penuh untuk setiap komponen biaya
+              </p>
+            </div>
+          </ScrollReveal>
 
           <Tabs defaultValue="fullday" className="w-full">
-            <TabsList className="grid w-full grid-cols-3 mb-12">
-              <TabsTrigger value="fullday">Fullday Care</TabsTrigger>
-              <TabsTrigger value="afterschool">After School</TabsTrigger>
-              <TabsTrigger value="harian">Harian</TabsTrigger>
+            <TabsList className="grid w-full grid-cols-3 mb-12 bg-[#E0F7FA] text-brand-deep">
+              <TabsTrigger value="fullday" className="data-[state=active]:bg-white data-[state=active]:text-brand-deep data-[state=active]:shadow-md">Fullday Care</TabsTrigger>
+              <TabsTrigger value="afterschool" className="data-[state=active]:bg-white data-[state=active]:text-brand-deep data-[state=active]:shadow-md">After School</TabsTrigger>
+              <TabsTrigger value="harian" className="data-[state=active]:bg-white data-[state=active]:text-brand-deep data-[state=active]:shadow-md">Harian</TabsTrigger>
             </TabsList>
 
             <TabsContent value="fullday">
               <div className="grid md:grid-cols-2 gap-8">
                 {pricingFullday.map((pkg, index) => (
-                  <Card key={index} className="bg-white hover:shadow-xl transition-shadow border-0 shadow-lg">
+                  <Card key={index} className="bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border-0 shadow-lg">
                     <CardHeader className="text-center">
                       <div className="text-5xl mb-4">{pkg.icon}</div>
                       <CardTitle className="text-2xl text-gray-900">{pkg.ageGroup}</CardTitle>
-                      <CardDescription className="text-lg font-semibold text-blue-600">
+                      <CardDescription className="text-lg font-semibold text-brand-mid">
                         Fullday Care Program
                       </CardDescription>
                     </CardHeader>
@@ -612,14 +636,14 @@ export default function BiayaPendaftaranPage() {
                           </div>
                           <div className="flex justify-between border-t pt-2">
                             <span className="font-bold">Total Biaya Awal</span>
-                            <span className="font-bold text-green-600">{formatCurrency(pkg.totalInitial)}</span>
+                            <span className="font-bold text-brand-deep">{formatCurrency(pkg.totalInitial)}</span>
                           </div>
                         </div>
                       </div>
 
-                      <div className="bg-blue-50 rounded-lg p-4">
+                      <div className="bg-[#E0F7FA] rounded-lg p-4">
                         <h4 className="font-bold text-gray-900 mb-2">Biaya Bulanan:</h4>
-                        <div className="text-3xl font-bold text-blue-600 text-center">
+                        <div className="text-3xl font-bold text-brand-deep text-center">
                           {formatCurrency(pkg.monthlyFee)}
                         </div>
                       </div>
@@ -629,7 +653,7 @@ export default function BiayaPendaftaranPage() {
                         <div className="space-y-2">
                           {pkg.features.map((feature, idx) => (
                             <div key={idx} className="flex items-start space-x-2">
-                              <CheckCircle className="h-4 w-4 text-green-600 flex-shrink-0 mt-1" />
+                              <CheckCircle className="h-4 w-4 text-brand-mid flex-shrink-0 mt-1" />
                               <span className="text-gray-700 text-sm">{feature}</span>
                             </div>
                           ))}
@@ -638,7 +662,7 @@ export default function BiayaPendaftaranPage() {
 
                       <Button 
                         onClick={handleWhatsAppClick}
-                        className="w-full bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-white"
+                        className="w-full bg-gradient-to-r from-brand-deep to-brand-mid hover:from-[#004D52] hover:to-brand-deep text-white"
                       >
                         Daftar Program Fullday
                       </Button>
@@ -651,31 +675,31 @@ export default function BiayaPendaftaranPage() {
             <TabsContent value="afterschool">
               <div className="max-w-4xl mx-auto">
                 <div className="grid md:grid-cols-2 gap-8 mb-8">
-                  <Card className="bg-white border-0 shadow-lg hover:shadow-xl transition-shadow">
+                  <Card className="bg-white border-0 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                     <CardHeader className="text-center">
                       <div className="text-5xl mb-4">🎒</div>
                       <CardTitle className="text-2xl text-gray-900">Siswa KB-TK Al Muhajirin</CardTitle>
-                      <Badge className="bg-green-100 text-green-800">PAKET HEMAT</Badge>
+                      <Badge className="bg-[#E0F7FA] text-brand-deep">PAKET HEMAT</Badge>
                     </CardHeader>
                     <CardContent className="space-y-4">
-                      <div className="bg-green-50 rounded-lg p-4">
+                      <div className="bg-[#E0F7FA] rounded-lg p-4">
                         <div className="text-center">
-                          <p className="text-green-800 font-bold text-lg mb-2">GRATIS Biaya Pendaftaran!</p>
-                          <div className="text-3xl font-bold text-green-600">
+                          <p className="text-brand-deep font-bold text-lg mb-2">GRATIS Biaya Pendaftaran!</p>
+                          <div className="text-3xl font-bold text-brand-deep">
                             {formatCurrency(pricingAfterSchool.internal.monthlyFee)}/bulan
                           </div>
                         </div>
                       </div>
                       <Button 
                         onClick={handleWhatsAppClick}
-                        className="w-full bg-green-600 hover:bg-green-700 text-white"
+                        className="w-full bg-brand-deep hover:bg-[#004D52] text-white"
                       >
                         Daftar Program Internal
                       </Button>
                     </CardContent>
                   </Card>
 
-                  <Card className="bg-white border-0 shadow-lg hover:shadow-xl transition-shadow">
+                  <Card className="bg-white border-0 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                     <CardHeader className="text-center">
                       <div className="text-5xl mb-4">🎒</div>
                       <CardTitle className="text-2xl text-gray-900">Non-Siswa KB-TK</CardTitle>
@@ -690,14 +714,14 @@ export default function BiayaPendaftaranPage() {
                           </div>
                         </div>
                         <div className="text-center mt-3">
-                          <div className="text-3xl font-bold text-blue-600">
+                          <div className="text-3xl font-bold text-brand-deep">
                             {formatCurrency(pricingAfterSchool.external.monthlyFee)}/bulan
                           </div>
                         </div>
                       </div>
                       <Button 
                         onClick={handleWhatsAppClick}
-                        className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+                        className="w-full bg-brand-mid hover:bg-brand-deep text-white"
                       >
                         Daftar Program External
                       </Button>
@@ -711,7 +735,7 @@ export default function BiayaPendaftaranPage() {
                     <div className="grid md:grid-cols-2 gap-4">
                       {pricingAfterSchool.features.map((feature, idx) => (
                         <div key={idx} className="flex items-start space-x-2">
-                          <CheckCircle className="h-4 w-4 text-green-600 flex-shrink-0 mt-1" />
+                          <CheckCircle className="h-4 w-4 text-brand-mid flex-shrink-0 mt-1" />
                           <span className="text-gray-700 text-sm">{feature}</span>
                         </div>
                       ))}
@@ -724,7 +748,7 @@ export default function BiayaPendaftaranPage() {
             <TabsContent value="harian">
               <div className="grid md:grid-cols-3 gap-8">
                 {pricingHarian.map((pkg, index) => (
-                  <Card key={index} className="bg-white hover:shadow-xl transition-shadow border-0 shadow-lg">
+                  <Card key={index} className="bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border-0 shadow-lg">
                     <CardHeader className="text-center">
                       <div className="text-4xl mb-2">☀️</div>
                       <CardTitle className="text-lg text-gray-900">{pkg.ageGroup}</CardTitle>
@@ -736,13 +760,13 @@ export default function BiayaPendaftaranPage() {
                         </div>
                       )}
                       <div className="text-center">
-                        <div className="text-3xl font-bold text-orange-600">
+                        <div className="text-3xl font-bold text-[#8A6A1F]">
                           {formatCurrency(pkg.dailyFee)}/hari
                         </div>
                       </div>
                       <Button 
                         onClick={handleWhatsAppClick}
-                        className="w-full bg-orange-600 hover:bg-orange-700 text-white"
+                        className="w-full bg-[#8A6A1F] hover:bg-[#6F5518] text-white"
                       >
                         Daftar Program Harian
                       </Button>
@@ -764,7 +788,7 @@ export default function BiayaPendaftaranPage() {
                         "Laporan aktivitas harian"
                       ].map((feature, idx) => (
                         <div key={idx} className="flex items-start space-x-2">
-                          <CheckCircle className="h-4 w-4 text-green-600 flex-shrink-0 mt-1" />
+                          <CheckCircle className="h-4 w-4 text-brand-mid flex-shrink-0 mt-1" />
                           <span className="text-gray-700">{feature}</span>
                         </div>
                       ))}
@@ -778,24 +802,26 @@ export default function BiayaPendaftaranPage() {
       </section>
 
       {/* Promo & Diskon */}
-      <section className="py-20 bg-white">
+      <section className="py-20 md:py-24 bg-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <ScrollReveal>
+            <div className="text-center mb-16">
+              <h2 className={`text-3xl md:text-4xl font-bold pb-1 mb-4 ${GRADIENT_HEADING}`}>
               Promo Menarik untuk Keluarga Baru
-            </h2>
-            <p className="text-xl text-gray-600">
+              </h2>
+              <p className="text-lg md:text-xl text-gray-600">
               Berbagai program diskon dan bonus untuk menghemat biaya pendaftaran
-            </p>
-          </div>
+              </p>
+            </div>
+          </ScrollReveal>
 
           <div className="grid md:grid-cols-3 gap-8 mb-12">
             {promoPrograms.map((promo, index) => (
-              <Card key={index} className="bg-gradient-to-br from-yellow-50 to-orange-50 hover:shadow-xl transition-shadow border-0 shadow-lg">
+              <Card key={index} className="bg-gradient-to-br from-[#FFF6DD] to-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border-0 shadow-lg">
                 <CardHeader className="text-center">
                   <div className="text-4xl mb-2">{promo.icon}</div>
                   <CardTitle className="text-xl text-gray-900">{promo.title}</CardTitle>
-                  <Badge className="bg-orange-100 text-orange-800 text-lg px-4 py-1">
+                  <Badge className="bg-[#FFF6DD] text-[#8A6A1F] border border-brand-gold/40 text-lg px-4 py-1">
                     {promo.discount}
                   </Badge>
                 </CardHeader>
@@ -811,11 +837,11 @@ export default function BiayaPendaftaranPage() {
             ))}
           </div>
 
-          <div className="bg-gradient-to-r from-purple-100 to-pink-100 rounded-2xl p-8 text-center">
+          <div className="bg-gradient-to-r from-[#E0F7FA] to-[#FFF6DD] rounded-2xl p-8 text-center">
             <h3 className="text-2xl font-bold text-gray-900 mb-4">Program Loyalty</h3>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-white rounded-lg p-6">
-                <h4 className="font-bold text-purple-600 mb-2">Long Term Commitment</h4>
+                <h4 className="font-bold text-brand-deep mb-2">Long Term Commitment</h4>
                 <ul className="text-sm text-gray-700 space-y-1">
                   <li>• Diskon 5% untuk pembayaran 6 bulan di muka</li>
                   <li>• Diskon 10% untuk pembayaran 12 bulan di muka</li>
@@ -823,7 +849,7 @@ export default function BiayaPendaftaranPage() {
                 </ul>
               </div>
               <div className="bg-white rounded-lg p-6">
-                <h4 className="font-bold text-pink-600 mb-2">Perfect Attendance</h4>
+                <h4 className="font-bold text-[#8A6A1F] mb-2">Perfect Attendance</h4>
                 <ul className="text-sm text-gray-700 space-y-1">
                   <li>• Bonus 1 hari gratis untuk kehadiran 100%</li>
                   <li>• Special gift untuk 3 bulan perfect attendance</li>
@@ -836,22 +862,24 @@ export default function BiayaPendaftaranPage() {
       </section>
 
       {/* Payment Methods */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 md:py-24 bg-gradient-to-b from-[#F3FAFB] to-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <ScrollReveal>
+            <div className="text-center mb-16">
+              <h2 className={`text-3xl md:text-4xl font-bold pb-1 mb-4 ${GRADIENT_HEADING}`}>
               Kemudahan Pembayaran untuk Kenyamanan Anda
-            </h2>
-            <p className="text-xl text-gray-600">
+              </h2>
+              <p className="text-lg md:text-xl text-gray-600">
               Berbagai pilihan metode pembayaran yang aman dan mudah
-            </p>
-          </div>
+              </p>
+            </div>
+          </ScrollReveal>
 
           <div className="grid md:grid-cols-3 gap-8 mb-12">
             {paymentMethods.map((method, index) => (
-              <Card key={index} className="bg-white hover:shadow-xl transition-shadow border-0 shadow-lg">
+              <Card key={index} className="bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border-0 shadow-lg">
                 <CardHeader className="text-center">
-                  <div className="mx-auto mb-4 w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center">
+                  <div className="mx-auto mb-4 w-16 h-16 bg-[#E0F7FA] rounded-full flex items-center justify-center">
                     {method.icon}
                   </div>
                   <CardTitle className="text-xl text-gray-900">{method.category}</CardTitle>
@@ -876,16 +904,16 @@ export default function BiayaPendaftaranPage() {
                 <CardTitle className="text-center text-2xl text-gray-900">Jadwal Pembayaran</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="flex items-start space-x-3 p-4 bg-blue-50 rounded-lg">
-                  <Calendar className="h-5 w-5 text-blue-600 mt-1" />
+                <div className="flex items-start space-x-3 p-4 bg-[#E0F7FA] rounded-lg">
+                  <Calendar className="h-5 w-5 text-brand-mid mt-1" />
                   <div>
                     <p className="font-semibold text-gray-900">SPP Bulanan</p>
                     <p className="text-sm text-gray-700">Jatuh tempo tanggal 1-10 setiap bulan</p>
-                    <p className="text-sm text-red-600">Denda Rp 50.000 jika terlambat lebih dari 10 hari</p>
+                    <p className="text-sm text-red-700">Denda Rp 50.000 jika terlambat lebih dari 10 hari</p>
                   </div>
                 </div>
-                <div className="flex items-start space-x-3 p-4 bg-green-50 rounded-lg">
-                  <Clock className="h-5 w-5 text-green-600 mt-1" />
+                <div className="flex items-start space-x-3 p-4 bg-[#F3FAFB] rounded-lg">
+                  <Clock className="h-5 w-5 text-brand-mid mt-1" />
                   <div>
                     <p className="font-semibold text-gray-900">Biaya Harian</p>
                     <p className="text-sm text-gray-700">Pembayaran di muka atau maksimal H+1</p>
@@ -899,32 +927,34 @@ export default function BiayaPendaftaranPage() {
       </section>
 
       {/* Registration Process */}
-      <section className="py-20 bg-white">
+      <section className="py-20 md:py-24 bg-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <ScrollReveal>
+            <div className="text-center mb-16">
+              <h2 className={`text-3xl md:text-4xl font-bold pb-1 mb-4 ${GRADIENT_HEADING}`}>
               Langkah Mudah Bergabung dengan Keluarga Al Muhajirin
-            </h2>
-            <p className="text-xl text-gray-600">
+              </h2>
+              <p className="text-lg md:text-xl text-gray-600">
               Proses pendaftaran yang simple dan transparan
-            </p>
-          </div>
+              </p>
+            </div>
+          </ScrollReveal>
 
           <div className="max-w-6xl mx-auto">
             <div className="grid md:grid-cols-5 gap-8">
               {registrationSteps.map((step, index) => (
                 <div key={index} className="text-center">
                   <div className="relative mb-6">
-                    <div className="w-20 h-20 mx-auto bg-gradient-to-br from-blue-400 to-purple-500 rounded-full flex items-center justify-center text-white shadow-lg">
+                    <div className="w-20 h-20 mx-auto bg-gradient-to-br from-brand to-brand-deep rounded-full flex items-center justify-center text-white shadow-lg">
                       {step.icon}
                     </div>
-                    <div className="absolute -top-2 -right-2 w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center text-sm font-bold text-gray-900">
+                    <div className="absolute -top-2 -right-2 w-8 h-8 bg-brand-gold rounded-full flex items-center justify-center text-sm font-bold text-gray-900">
                       {step.step}
                     </div>
                   </div>
                   <h3 className="text-lg font-bold text-gray-900 mb-2">{step.title}</h3>
                   <p className="text-gray-600 mb-4">{step.description}</p>
-                  <Card className="bg-gray-50 border-0">
+                  <Card className="bg-[#F3FAFB] border-0">
                     <CardContent className="p-4">
                       <ul className="text-xs text-gray-600 space-y-1">
                         {step.details.map((detail, idx) => (
@@ -941,22 +971,24 @@ export default function BiayaPendaftaranPage() {
       </section>
 
       {/* Required Documents */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 md:py-24 bg-gradient-to-b from-[#F3FAFB] to-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <ScrollReveal>
+            <div className="text-center mb-16">
+              <h2 className={`text-3xl md:text-4xl font-bold pb-1 mb-4 ${GRADIENT_HEADING}`}>
               Persiapan Dokumen untuk Proses yang Lancar
-            </h2>
-            <p className="text-xl text-gray-600">
+              </h2>
+              <p className="text-lg md:text-xl text-gray-600">
               Checklist lengkap dokumen yang perlu disiapkan
-            </p>
-          </div>
+              </p>
+            </div>
+          </ScrollReveal>
 
           <div className="grid md:grid-cols-3 gap-8">
             {requiredDocuments.map((category, index) => (
-              <Card key={index} className="bg-white hover:shadow-xl transition-shadow border-0 shadow-lg">
+              <Card key={index} className="bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border-0 shadow-lg">
                 <CardHeader className="text-center">
-                  <div className="mx-auto mb-4 w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center">
+                  <div className="mx-auto mb-4 w-16 h-16 bg-[#E0F7FA] rounded-full flex items-center justify-center">
                     {category.icon}
                   </div>
                   <CardTitle className="text-xl text-gray-900">{category.category}</CardTitle>
@@ -965,7 +997,7 @@ export default function BiayaPendaftaranPage() {
                   <div className="space-y-3">
                     {category.documents.map((doc, idx) => (
                       <div key={idx} className="flex items-start space-x-2">
-                        <CheckCircle className="h-4 w-4 text-green-600 flex-shrink-0 mt-1" />
+                        <CheckCircle className="h-4 w-4 text-brand-mid flex-shrink-0 mt-1" />
                         <span className="text-gray-700 text-sm">{doc}</span>
                       </div>
                     ))}
@@ -978,23 +1010,25 @@ export default function BiayaPendaftaranPage() {
       </section>
 
       {/* FAQ */}
-      <section className="py-20 bg-white">
+      <section className="py-20 md:py-24 bg-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <ScrollReveal>
+            <div className="text-center mb-16">
+              <h2 className={`text-3xl md:text-4xl font-bold pb-1 mb-4 ${GRADIENT_HEADING}`}>
               Pertanyaan yang Sering Diajukan Tentang Biaya
-            </h2>
-            <p className="text-xl text-gray-600">
+              </h2>
+              <p className="text-lg md:text-xl text-gray-600">
               Jawaban untuk pertanyaan umum seputar biaya dan pembayaran
-            </p>
-          </div>
+              </p>
+            </div>
+          </ScrollReveal>
 
           <div className="max-w-4xl mx-auto space-y-6">
             {faqs.map((faq, index) => (
-              <Card key={index} className="bg-white hover:shadow-lg transition-shadow border border-gray-200">
+              <Card key={index} className="bg-white hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 border border-[#B2EBF2]">
                 <CardContent className="p-6">
                   <div className="flex items-start space-x-3">
-                    <AlertCircle className="h-5 w-5 text-blue-600 mt-1 flex-shrink-0" />
+                    <AlertCircle className="h-5 w-5 text-brand-mid mt-1 flex-shrink-0" />
                     <div>
                       <h3 className="font-semibold text-gray-900 mb-2">{faq.question}</h3>
                       <p className="text-gray-700">{faq.answer}</p>
@@ -1008,12 +1042,18 @@ export default function BiayaPendaftaranPage() {
       </section>
 
       {/* Call to Action */}
-      <section className="py-20 bg-gradient-to-r from-green-600 to-blue-600">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="bg-white text-brand-deep" aria-hidden><WaveDivider /></div>
+      <section className="relative overflow-hidden -mt-px py-20 md:py-24 bg-gradient-to-b from-brand-deep to-[#004D52]">
+        <div className="absolute inset-0 pointer-events-none" aria-hidden>
+          <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0)', backgroundSize: '28px 28px' }} />
+          <div className="absolute -top-20 -left-16 w-[320px] h-[320px] rounded-full blur-3xl bg-brand/25 animate-mk-drift" />
+          <div className="absolute -bottom-24 -right-16 w-[320px] h-[320px] rounded-full blur-3xl bg-brand-gold/25 animate-mk-drift" style={{ animationDelay: '-8s' }} />
+        </div>
+        <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
             Investasi Terbaik Dimulai Hari Ini!
           </h2>
-          <p className="text-xl text-green-100 mb-8 max-w-3xl mx-auto">
+          <p className="text-lg md:text-xl text-[#B2EBF2] mb-8 max-w-3xl mx-auto">
             Jangan sia-siakan golden age anak Anda. Bergabunglah dengan keluarga Al Muhajirin 
             dan berikan yang terbaik untuk masa depan buah hati.
           </p>
@@ -1039,7 +1079,7 @@ export default function BiayaPendaftaranPage() {
             <Button 
               onClick={handleWhatsAppClick}
               size="lg" 
-              className="bg-white text-green-600 hover:bg-gray-100 px-8 py-4 text-lg font-semibold"
+              className="w-full sm:w-auto bg-white text-brand-deep hover:bg-[#E0F7FA] px-8 py-4 text-lg font-semibold"
             >
               DAFTAR KONSULTASI GRATIS
               <ArrowRight className="ml-2 h-5 w-5" />
@@ -1048,7 +1088,7 @@ export default function BiayaPendaftaranPage() {
               asChild
               variant="outline" 
               size="lg" 
-              className="border-2 border-white text-white hover:bg-white hover:text-green-600 px-8 py-4 text-lg font-semibold"
+              className="w-full sm:w-auto border-2 border-white text-white bg-transparent hover:bg-white hover:text-brand-deep px-8 py-4 text-lg font-semibold"
             >
               <Link href="/program-layanan">LIHAT SEMUA PROGRAM</Link>
             </Button>
@@ -1056,9 +1096,9 @@ export default function BiayaPendaftaranPage() {
 
           <div className="p-6 bg-white/10 backdrop-blur-sm rounded-2xl max-w-2xl mx-auto">
             <p className="text-white font-medium mb-2">📱 Konsultasi & Informasi</p>
-            <p className="text-green-100">WhatsApp: 0813-1466-191 (Ustadzah Iin)</p>
-            <p className="text-green-100">Fast Response - Biasanya reply dalam 15 menit</p>
-            <p className="text-green-100">Available: 08.00-20.00 WIB setiap hari</p>
+            <p className="text-[#B2EBF2]">WhatsApp: 0813-1466-191 (Ustadzah Iin)</p>
+            <p className="text-[#B2EBF2]">Fast Response - Biasanya reply dalam 15 menit</p>
+            <p className="text-[#B2EBF2]">Available: 08.00-20.00 WIB setiap hari</p>
           </div>
         </div>
       </section>
