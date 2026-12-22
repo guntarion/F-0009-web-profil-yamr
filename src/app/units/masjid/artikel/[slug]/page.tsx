@@ -8,6 +8,7 @@ import { getArticleBySlug, getRelatedArticles, getUnitBySlug, incrementViewCount
 import type { Tag as PrismaTag } from '@prisma/client';
 import { formatDate, formatViewCount } from '@/lib/blog/utils';
 import { ArticleContent, ShareButtons, CategoryBadge, ArticleCard } from '@/components/blog';
+import { ScrollReveal } from '@/components/motion';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -115,7 +116,7 @@ export default async function ArtikelDetailPage({ params }: PageProps) {
       <div className="overflow-hidden">
         {/* Hero/Featured Image Section */}
         {article.featuredImage && (
-          <section className="relative h-[40vh] md:h-[50vh] bg-gray-900">
+          <section className="relative h-[40vh] md:h-[50vh] bg-[#004D52]">
             <Image
               src={article.featuredImage}
               alt={article.title}
@@ -124,24 +125,34 @@ export default async function ArtikelDetailPage({ params }: PageProps) {
               priority
               sizes="100vw"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#004D52]/90 via-[#004D52]/40 to-transparent"></div>
+          </section>
+        )}
+
+        {/* Tanpa gambar utama: pita latar bermerek agar halaman tetap punya pembuka */}
+        {!article.featuredImage && (
+          <section className="relative h-44 md:h-56 bg-gradient-to-br from-[#004D52] via-[#006064] to-[#00838F] overflow-hidden" aria-hidden>
+            <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.18) 1px, transparent 0)', backgroundSize: '28px 28px' }} />
+            <div className="absolute -top-24 -left-24 w-[340px] h-[340px] rounded-full blur-3xl bg-[#00BCD4]/30 animate-mk-drift" />
+            <div className="absolute top-1/3 -right-24 w-[300px] h-[300px] rounded-full blur-3xl bg-[#C9A24B]/20 animate-mk-drift" style={{ animationDelay: '-7s' }} />
+            <div className="absolute -bottom-20 right-10 w-72 h-72 border border-white/15 rounded-full animate-mk-spin-slow hidden md:block" />
           </section>
         )}
 
         {/* Content Section */}
-        <article className={`${article.featuredImage ? '-mt-32 relative z-10' : 'pt-8'}`}>
+        <article className={`relative z-10 pb-4 ${article.featuredImage ? '-mt-32' : '-mt-24 md:-mt-28'}`}>
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-4xl mx-auto">
               {/* Article Card */}
-              <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
+              <div className="bg-white rounded-2xl shadow-xl border border-white overflow-hidden">
                 {/* Breadcrumb */}
                 <div className="px-6 md:px-8 pt-6">
                   <nav className="flex items-center gap-2 text-sm text-gray-500 flex-wrap">
-                    <Link href="/" className="hover:text-[#00BCD4] flex items-center">
+                    <Link href="/" className="hover:text-[#00838F] transition-colors flex items-center">
                       <Home className="h-4 w-4" />
                     </Link>
                     <ChevronRight className="h-4 w-4" />
-                    <Link href="/artikel" className="hover:text-[#00BCD4]">
+                    <Link href="/artikel" className="hover:text-[#00838F] transition-colors">
                       Artikel
                     </Link>
                     <ChevronRight className="h-4 w-4" />
@@ -153,9 +164,9 @@ export default async function ArtikelDetailPage({ params }: PageProps) {
                 <div className="px-6 md:px-8 pt-4">
                   <Link
                     href="/artikel"
-                    className="inline-flex items-center gap-2 text-sm text-[#00BCD4] hover:text-[#006064] font-medium transition-colors"
+                    className="group inline-flex items-center gap-2 text-sm text-[#00838F] hover:text-[#006064] font-medium transition-colors"
                   >
-                    <ArrowLeft className="w-4 h-4" />
+                    <ArrowLeft className="w-4 h-4 transition-transform duration-300 group-hover:-translate-x-1" />
                     Kembali ke Artikel
                   </Link>
                 </div>
@@ -170,7 +181,7 @@ export default async function ArtikelDetailPage({ params }: PageProps) {
                     />
                   </div>
 
-                  <h1 className="text-2xl md:text-4xl font-bold text-gray-900 mb-6 leading-tight">
+                  <h1 className="text-2xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight">
                     {article.title}
                   </h1>
 
@@ -249,15 +260,18 @@ export default async function ArtikelDetailPage({ params }: PageProps) {
 
               {/* Related Articles */}
               {relatedArticles.length > 0 && (
-                <section className="mt-12 mb-16">
-                  <h2 className="text-2xl font-bold text-gray-900 mb-6">Artikel Terkait</h2>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    {relatedArticles.map((related: Awaited<ReturnType<typeof getRelatedArticles>>[number]) => (
-                      <ArticleCard
-                        key={related.id}
-                        article={related as unknown as Parameters<typeof ArticleCard>[0]['article']}
-                        layout="card"
-                      />
+                <section className="mt-12 md:mt-16 mb-16">
+                  <ScrollReveal>
+                    <h2 className="text-2xl md:text-3xl font-bold mb-6 md:mb-8 pb-1 bg-gradient-to-r from-[#004D52] via-[#006064] to-[#00838F] bg-clip-text text-transparent">Artikel Terkait</h2>
+                  </ScrollReveal>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                    {relatedArticles.map((related: Awaited<ReturnType<typeof getRelatedArticles>>[number], index: number) => (
+                      <ScrollReveal key={related.id} delayMs={(index % 3) * 100} className="h-full">
+                        <ArticleCard
+                          article={related as unknown as Parameters<typeof ArticleCard>[0]['article']}
+                          layout="card"
+                        />
+                      </ScrollReveal>
                     ))}
                   </div>
                 </section>

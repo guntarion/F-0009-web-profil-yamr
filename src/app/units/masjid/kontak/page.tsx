@@ -3,6 +3,7 @@
 
 import React from 'react';
 import Image from 'next/image';
+import { ScrollReveal, SpotlightCard } from '@/components/motion';
 import {
   MapPin,
   Phone,
@@ -16,6 +17,41 @@ import {
   Copy,
   Check,
 } from 'lucide-react';
+
+/** Pembatas lengkung antar-section; warna mengikuti `text-*` dari induk. */
+function WaveDivider({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 1440 80"
+      preserveAspectRatio="none"
+      className={`pointer-events-none block w-full h-10 md:h-16 ${className}`}
+      aria-hidden
+    >
+      <path d="M0,44 C240,92 480,4 720,32 C960,60 1200,92 1440,40 L1440,80 L0,80 Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** Latar dekoratif untuk section gelap: pola titik + blob melayang. */
+function DarkBackdrop() {
+  return (
+    <div className="absolute inset-0 pointer-events-none" aria-hidden>
+      <div
+        className="absolute inset-0 opacity-30"
+        style={{
+          backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.18) 1px, transparent 0)',
+          backgroundSize: '28px 28px',
+        }}
+      />
+      <div className="absolute -top-24 -left-24 w-[340px] h-[340px] rounded-full blur-3xl bg-[#00BCD4]/30 animate-mk-drift" />
+      <div className="absolute top-1/3 -right-24 w-[300px] h-[300px] rounded-full blur-3xl bg-[#C9A24B]/20 animate-mk-drift" style={{ animationDelay: '-7s' }} />
+      <div className="absolute top-16 left-10 w-56 h-56 border border-white/15 rounded-full animate-mk-spin-slow border-dashed hidden sm:block" />
+      <div className="absolute bottom-16 right-10 w-80 h-80 border border-white/15 rounded-full animate-mk-spin-slow hidden md:block" />
+    </div>
+  );
+}
+
+const GRADIENT_HEADING = 'bg-gradient-to-r from-[#004D52] via-[#006064] to-[#00838F] bg-clip-text text-transparent';
 
 export default function KontakPage() {
   const [copied, setCopied] = React.useState(false);
@@ -97,151 +133,168 @@ export default function KontakPage() {
   return (
     <div className="overflow-hidden">
       {/* Hero Section */}
-      <section className="relative py-20 bg-gradient-to-br from-[#006064] via-[#00838F] to-[#00BCD4]">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-10 left-10 w-32 h-32 border-2 border-white rounded-full"></div>
-          <div className="absolute bottom-10 right-10 w-48 h-48 border-2 border-white rounded-full"></div>
-        </div>
+      <section className="relative bg-gradient-to-br from-[#004D52] via-[#006064] to-[#00838F] pt-24 pb-28 md:pt-28 md:pb-36">
+        <DarkBackdrop />
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm text-white px-4 py-2 rounded-full mb-6">
-              <MapPin className="h-5 w-5" />
-              <span className="text-sm font-medium">Kontak Kami</span>
-            </div>
+            <ScrollReveal>
+              <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm border border-white/20 text-white px-4 py-2 rounded-full mb-6">
+                <MapPin className="h-5 w-5 text-[#E6C877]" />
+                <span className="text-sm font-medium">Kontak Kami</span>
+              </div>
+            </ScrollReveal>
 
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
-              Hubungi Kami
-            </h1>
+            <ScrollReveal delayMs={100}>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+                Hubungi Kami
+              </h1>
+            </ScrollReveal>
 
-            <p className="text-lg text-white/90 leading-relaxed">
-              Kami siap melayani pertanyaan dan informasi seputar kegiatan Masjid Al Muhajirin
-            </p>
+            <ScrollReveal delayMs={200}>
+              <p className="text-lg md:text-xl text-white/90 leading-relaxed">
+                Kami siap melayani pertanyaan dan informasi seputar kegiatan Masjid Al Muhajirin
+              </p>
+            </ScrollReveal>
           </div>
+        </div>
+
+        <div className="absolute bottom-0 inset-x-0 text-white" aria-hidden>
+          <WaveDivider />
         </div>
       </section>
 
       {/* Contact Info Section */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+      <section className="relative py-16 md:py-20 bg-white overflow-hidden">
+        <div className="absolute -top-20 -right-24 w-[360px] h-[360px] rounded-full blur-3xl bg-[#00BCD4]/10 pointer-events-none" aria-hidden />
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid md:grid-cols-2 gap-6 md:gap-8 max-w-4xl mx-auto">
             {contactInfo.map((info, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition-all duration-300"
-              >
-                <div className="flex items-start space-x-4">
-                  <div className={`w-14 h-14 rounded-xl bg-gradient-to-r ${info.color} flex items-center justify-center flex-shrink-0`}>
-                    <info.icon className="h-7 w-7 text-white" />
+              <ScrollReveal key={index} delayMs={(index % 2) * 100} className="h-full">
+                <SpotlightCard className="h-full p-6 bg-white shadow-lg group border-gray-100 hover:border-[#00BCD4]/40 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                  <div className="flex items-start space-x-4">
+                    <div className={`w-14 h-14 rounded-xl bg-gradient-to-r ${info.color} flex items-center justify-center flex-shrink-0 group-hover:rotate-6 transition-transform duration-300`}>
+                      <info.icon className="h-7 w-7 text-white" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h3 className="font-bold text-gray-900 mb-2">{info.title}</h3>
+                      <p className="text-gray-600 whitespace-pre-line leading-relaxed break-words">{info.content}</p>
+                      {info.action && (
+                        <div className="mt-3">
+                          {info.action.onClick ? (
+                            <button
+                              onClick={info.action.onClick}
+                              className="inline-flex items-center text-sm font-medium text-[#00838F] hover:text-[#006064] transition-colors"
+                            >
+                              {info.action.label}
+                              <ExternalLink className="h-4 w-4 ml-1" />
+                            </button>
+                          ) : (
+                            <a
+                              href={info.action.href}
+                              target={info.action.external ? '_blank' : undefined}
+                              rel={info.action.external ? 'noopener noreferrer' : undefined}
+                              className="inline-flex items-center text-sm font-medium text-[#00838F] hover:text-[#006064] transition-colors"
+                            >
+                              {info.action.label}
+                              <ExternalLink className="h-4 w-4 ml-1" />
+                            </a>
+                          )}
+                        </div>
+                      )}
+                    </div>
                   </div>
-                  <div className="flex-1">
-                    <h3 className="font-bold text-gray-900 mb-2">{info.title}</h3>
-                    <p className="text-gray-600 whitespace-pre-line">{info.content}</p>
-                    {info.action && (
-                      <div className="mt-3">
-                        {info.action.onClick ? (
-                          <button
-                            onClick={info.action.onClick}
-                            className="inline-flex items-center text-sm font-medium text-[#00BCD4] hover:text-[#006064] transition-colors"
-                          >
-                            {info.action.label}
-                            <ExternalLink className="h-4 w-4 ml-1" />
-                          </button>
-                        ) : (
-                          <a
-                            href={info.action.href}
-                            target={info.action.external ? '_blank' : undefined}
-                            rel={info.action.external ? 'noopener noreferrer' : undefined}
-                            className="inline-flex items-center text-sm font-medium text-[#00BCD4] hover:text-[#006064] transition-colors"
-                          >
-                            {info.action.label}
-                            <ExternalLink className="h-4 w-4 ml-1" />
-                          </a>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
+                </SpotlightCard>
+              </ScrollReveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* Map Section */}
-      <section className="py-16 bg-gray-50">
+      <section className="relative py-16 md:py-20 bg-gradient-to-b from-gray-50 to-[#E0F7FA]/50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-                Lokasi Masjid
-              </h2>
-              <p className="text-gray-600">
-                Masjid Al Muhajirin berlokasi di Perumahan Rewwin, Waru, Sidoarjo
-              </p>
-            </div>
+            <ScrollReveal>
+              <div className="text-center mb-8 md:mb-10">
+                <h2 className={`text-2xl md:text-4xl font-bold mb-4 pb-1 ${GRADIENT_HEADING}`}>
+                  Lokasi Masjid
+                </h2>
+                <p className="text-gray-600">
+                  Masjid Al Muhajirin berlokasi di Perumahan Rewwin, Waru, Sidoarjo
+                </p>
+              </div>
+            </ScrollReveal>
 
-            <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
-              <div className="aspect-[16/9] relative">
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3956.7089397394377!2d112.7383!3d-7.3548!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zN8KwMjEnMTcuMyJTIDExMsKwNDQnMTguMCJF!5e0!3m2!1sen!2sid!4v1234567890"
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0, position: 'absolute', inset: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                ></iframe>
+            <ScrollReveal delayMs={100}>
+              <div className="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden border border-white">
+                <div className="aspect-[16/9] relative">
+                  <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3956.7089397394377!2d112.7383!3d-7.3548!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zN8KwMjEnMTcuMyJTIDExMsKwNDQnMTguMCJF!5e0!3m2!1sen!2sid!4v1234567890"
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0, position: 'absolute', inset: 0 }}
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  ></iframe>
+                </div>
+                <div className="p-4 bg-gradient-to-r from-[#00BCD4]/10 to-[#006064]/10">
+                  <a
+                    href="https://maps.app.goo.gl/WBXFy8CczJ5o4us27"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center text-[#006064] font-medium hover:text-[#00838F] transition-colors"
+                  >
+                    <MapPin className="h-5 w-5 mr-2" />
+                    Buka di Google Maps
+                    <ExternalLink className="h-4 w-4 ml-1" />
+                  </a>
+                </div>
               </div>
-              <div className="p-4 bg-gradient-to-r from-[#00BCD4]/10 to-[#006064]/10">
-                <a
-                  href="https://maps.app.goo.gl/WBXFy8CczJ5o4us27"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center text-[#006064] font-medium hover:text-[#00BCD4] transition-colors"
-                >
-                  <MapPin className="h-5 w-5 mr-2" />
-                  Buka di Google Maps
-                  <ExternalLink className="h-4 w-4 ml-1" />
-                </a>
-              </div>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
 
       {/* Social Media Section */}
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative py-16 md:py-20 bg-white overflow-hidden">
+        <div className="absolute -bottom-24 -left-24 w-[340px] h-[340px] rounded-full blur-3xl bg-[#C9A24B]/10 pointer-events-none" aria-hidden />
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-                Ikuti Media Sosial Kami
-              </h2>
-              <p className="text-gray-600">
-                Dapatkan informasi terbaru seputar kegiatan masjid
-              </p>
-            </div>
+            <ScrollReveal>
+              <div className="text-center mb-8 md:mb-10">
+                <h2 className={`text-2xl md:text-4xl font-bold mb-4 pb-1 ${GRADIENT_HEADING}`}>
+                  Ikuti Media Sosial Kami
+                </h2>
+                <p className="text-gray-600">
+                  Dapatkan informasi terbaru seputar kegiatan masjid
+                </p>
+              </div>
+            </ScrollReveal>
 
-            <div className="grid md:grid-cols-3 gap-6">
+            <div className="grid sm:grid-cols-3 gap-6">
               {socialMedia.map((social, index) => (
-                <a
-                  key={index}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-white rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition-all duration-300 group"
-                >
-                  <div className="flex items-center space-x-4">
-                    <div className={`w-14 h-14 rounded-xl bg-gradient-to-r ${social.color} flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
-                      <social.icon className="h-7 w-7 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-gray-900">{social.name}</h3>
-                      <p className="text-sm text-gray-600">{social.handle}</p>
-                    </div>
-                  </div>
-                </a>
+                <ScrollReveal key={index} delayMs={index * 100} className="h-full">
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block h-full group"
+                  >
+                    <SpotlightCard className="h-full p-6 bg-white shadow-lg border-gray-100 group-hover:border-[#00BCD4]/40 group-hover:shadow-xl group-hover:-translate-y-1 transition-all duration-300">
+                      <div className="flex items-center space-x-4">
+                        <div className={`w-14 h-14 rounded-xl bg-gradient-to-r ${social.color} flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300`}>
+                          <social.icon className="h-7 w-7 text-white" />
+                        </div>
+                        <div className="min-w-0">
+                          <h3 className="font-bold text-gray-900">{social.name}</h3>
+                          <p className="text-sm text-gray-600 break-words">{social.handle}</p>
+                        </div>
+                      </div>
+                    </SpotlightCard>
+                  </a>
+                </ScrollReveal>
               ))}
             </div>
           </div>
@@ -249,73 +302,85 @@ export default function KontakPage() {
       </section>
 
       {/* Donation Info Section */}
-      <section className="py-16 bg-gradient-to-br from-[#006064] to-[#00838F]">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative py-16 md:py-24 bg-gradient-to-br from-[#004D52] via-[#006064] to-[#00838F] overflow-hidden">
+        <DarkBackdrop />
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-4xl mx-auto">
-            <div className="grid md:grid-cols-2 gap-8 items-center">
-              <div className="text-white">
-                <h2 className="text-2xl md:text-3xl font-bold mb-4">
-                  Infaq & Donasi
-                </h2>
-                <p className="text-[#B2EBF2] mb-6">
-                  Dukung program-program masjid melalui infaq dan donasi Anda.
-                  Setiap kontribusi akan digunakan untuk kemakmuran masjid.
-                </p>
-                <button
-                  onClick={handleWhatsAppClick}
-                  className="inline-flex items-center space-x-2 bg-[#25D366] hover:bg-[#128C7E] text-white px-6 py-3 rounded-full font-semibold transition-colors"
-                >
-                  <MessageCircle className="h-5 w-5" />
-                  <span>Konfirmasi Donasi</span>
-                </button>
-              </div>
-
-              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6">
-                <p className="text-white/80 text-sm mb-2">Transfer ke:</p>
-                <div className="bg-white rounded-xl p-4 mb-4">
-                  <div className="flex items-center justify-between mb-2">
-                    <Image
-                      src="/images/Logo-Yayasan-AlMuhajirin.png"
-                      alt="BSI"
-                      width={60}
-                      height={30}
-                      className="object-contain"
-                    />
-                    <span className="text-sm text-gray-500">Bank BSI</span>
-                  </div>
-                  <p className="text-2xl font-bold text-[#006064]">719.5656.578</p>
-                  <p className="text-sm text-gray-600">a/n. Infaq Masjid Al-Muhajirin Rewwin</p>
+            <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+              <ScrollReveal>
+                <div className="text-white">
+                  <h2 className="text-2xl md:text-4xl font-bold mb-4">
+                    Infaq & Donasi
+                  </h2>
+                  <p className="text-[#B2EBF2] mb-6 leading-relaxed">
+                    Dukung program-program masjid melalui infaq dan donasi Anda.
+                    Setiap kontribusi akan digunakan untuk kemakmuran masjid.
+                  </p>
+                  <button
+                    onClick={handleWhatsAppClick}
+                    className="relative overflow-hidden inline-flex items-center space-x-2 bg-[#25D366] hover:bg-[#128C7E] text-white px-6 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                  >
+                    <MessageCircle className="h-5 w-5" />
+                    <span>Konfirmasi Donasi</span>
+                    <span aria-hidden className="pointer-events-none absolute inset-y-0 w-14 bg-gradient-to-r from-transparent via-white/40 to-transparent animate-mk-shine" />
+                  </button>
                 </div>
-                <button
-                  onClick={handleCopyRekening}
-                  className="w-full bg-white/10 hover:bg-white/20 text-white py-3 rounded-xl font-medium transition-colors flex items-center justify-center space-x-2"
-                >
-                  {copied ? <Check className="h-5 w-5" /> : <Copy className="h-5 w-5" />}
-                  <span>{copied ? 'Tersalin!' : 'Salin No. Rekening'}</span>
-                </button>
-              </div>
+              </ScrollReveal>
+
+              <ScrollReveal delayMs={150}>
+                <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 shadow-xl">
+                  <p className="text-white/80 text-sm mb-2">Transfer ke:</p>
+                  <div className="bg-white rounded-xl p-4 mb-4">
+                    <div className="flex items-center justify-between mb-2">
+                      <Image
+                        src="/images/Logo-Yayasan-AlMuhajirin.png"
+                        alt="BSI"
+                        width={60}
+                        height={30}
+                        className="object-contain"
+                      />
+                      <span className="text-sm text-gray-500">Bank BSI</span>
+                    </div>
+                    <p className="text-2xl font-bold text-[#006064]">719.5656.578</p>
+                    <p className="text-sm text-gray-600">a/n. Infaq Masjid Al-Muhajirin Rewwin</p>
+                  </div>
+                  <button
+                    onClick={handleCopyRekening}
+                    className="w-full bg-white/10 hover:bg-white/20 border border-white/20 text-white py-3 rounded-xl font-medium transition-colors flex items-center justify-center space-x-2"
+                  >
+                    {copied ? <Check className="h-5 w-5" /> : <Copy className="h-5 w-5" />}
+                    <span>{copied ? 'Tersalin!' : 'Salin No. Rekening'}</span>
+                  </button>
+                </div>
+              </ScrollReveal>
             </div>
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 bg-gradient-to-r from-[#B2EBF2] via-[#80DEEA] to-[#B2EBF2]">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative py-16 md:py-20 bg-gradient-to-r from-[#B2EBF2] via-[#80DEEA] to-[#B2EBF2] overflow-hidden">
+        <div className="absolute -top-24 -left-16 w-72 h-72 rounded-full blur-3xl bg-white/40 pointer-events-none animate-mk-drift" aria-hidden />
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-2xl md:text-3xl font-bold text-[#006064] mb-4">
-              Ada Pertanyaan?
-            </h2>
-            <p className="text-[#00838F] mb-6">
-              Jangan ragu untuk menghubungi kami. Tim kami siap membantu Anda.
-            </p>
-            <button
-              onClick={handleWhatsAppClick}
-              className="inline-flex items-center space-x-2 bg-gradient-to-r from-[#00BCD4] to-[#006064] text-white px-8 py-4 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-            >
-              <MessageCircle className="h-5 w-5" />
-              <span>Chat via WhatsApp</span>
-            </button>
+            <ScrollReveal>
+              <h2 className="text-2xl md:text-4xl font-bold text-[#004D52] mb-4">
+                Ada Pertanyaan?
+              </h2>
+              <p className="text-[#006064] mb-8 leading-relaxed">
+                Jangan ragu untuk menghubungi kami. Tim kami siap membantu Anda.
+              </p>
+            </ScrollReveal>
+            <ScrollReveal delayMs={150}>
+              <button
+                onClick={handleWhatsAppClick}
+                className="relative overflow-hidden inline-flex items-center space-x-2 bg-gradient-to-r from-[#00838F] to-[#004D52] text-white px-8 py-4 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+              >
+                <MessageCircle className="h-5 w-5" />
+                <span>Chat via WhatsApp</span>
+                <span aria-hidden className="pointer-events-none absolute inset-y-0 w-14 bg-gradient-to-r from-transparent via-white/40 to-transparent animate-mk-shine" />
+              </button>
+            </ScrollReveal>
           </div>
         </div>
       </section>
