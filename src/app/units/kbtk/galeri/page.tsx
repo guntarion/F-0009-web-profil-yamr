@@ -5,6 +5,7 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Camera, X, ChevronLeft, ChevronRight, ArrowRight, MessageCircle } from 'lucide-react';
+import { ScrollReveal } from '@/components/motion';
 
 export default function GaleriPage() {
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
@@ -80,35 +81,51 @@ export default function GaleriPage() {
   return (
     <div className="overflow-hidden">
       {/* Hero Section */}
-      <section className="relative py-20 bg-gradient-to-br from-[#006064] to-[#00838F]">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#004D40] via-[#006064] to-[#00838F] pt-20 pb-28 md:pt-24 md:pb-32">
+        <div className="pointer-events-none absolute inset-0 opacity-[0.12]" style={{ backgroundImage: 'radial-gradient(circle, #ffffff 1px, transparent 1px)', backgroundSize: '24px 24px' }} aria-hidden></div>
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+          <div className="absolute -left-24 top-0 h-80 w-80 rounded-full bg-[#00BCD4]/30 blur-3xl animate-mk-drift"></div>
+          <div className="absolute right-[6%] top-[20%] h-72 w-72 rounded-full bg-[#FFB300]/15 blur-3xl animate-mk-drift" style={{ animationDelay: '-8s' }}></div>
+        </div>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm text-white px-4 py-2 rounded-full mb-6">
-              <Camera className="h-5 w-5" />
-              <span className="text-sm font-medium">Galeri</span>
-            </div>
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
-              Galeri Foto
-            </h1>
-            <p className="text-lg text-[#B2EBF2]">
-              Momen-momen berharga dan kegiatan menyenangkan di KBTK Al Muhajirin Rewwin
-            </p>
+            <ScrollReveal>
+              <div className="inline-flex items-center space-x-2 bg-white/15 backdrop-blur-md border border-white/20 text-white px-4 py-2 rounded-full mb-6">
+                <Camera className="h-5 w-5" />
+                <span className="text-sm font-medium">Galeri</span>
+              </div>
+            </ScrollReveal>
+            <ScrollReveal delayMs={100}>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 leading-tight drop-shadow-lg">
+                Galeri Foto
+              </h1>
+            </ScrollReveal>
+            <ScrollReveal delayMs={200}>
+              <p className="text-lg md:text-xl text-white leading-relaxed">
+                Momen-momen berharga dan kegiatan menyenangkan di KBTK Al Muhajirin Rewwin
+              </p>
+            </ScrollReveal>
           </div>
+        </div>
+        <div className="absolute bottom-0 left-0 right-0 z-[2] leading-[0]" aria-hidden>
+          <svg viewBox="0 0 1440 90" preserveAspectRatio="none" className="block h-12 w-full md:h-20" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,45 C240,95 480,0 720,40 C960,80 1200,5 1440,45 L1440,90 L0,90 Z" fill="#ffffff" />
+          </svg>
         </div>
       </section>
 
       {/* Category Filter */}
-      <section className="py-8 bg-white border-b">
+      <section className="py-8 bg-white border-b border-gray-100">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap justify-center gap-3">
             {categories.map((category) => (
               <button
                 key={category.id}
                 onClick={() => setActiveCategory(category.id)}
-                className={`px-6 py-2 rounded-full font-medium transition-all ${
+                className={`px-5 py-2 sm:px-6 rounded-full font-medium transition-all duration-300 ${
                   activeCategory === category.id
-                    ? 'bg-gradient-to-r from-[#00BCD4] to-[#006064] text-white shadow-lg'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    ? 'bg-gradient-to-r from-[#00838F] to-[#004D40] text-white shadow-lg'
+                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200 hover:-translate-y-0.5'
                 }`}
               >
                 {category.name}
@@ -119,14 +136,14 @@ export default function GaleriPage() {
       </section>
 
       {/* Gallery Grid */}
-      <section className="py-12 bg-gray-50">
+      <section className="py-14 md:py-20 bg-gray-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
             {filteredImages.map((image, index) => (
+              <ScrollReveal key={index} delayMs={(index % 4) * 70}>
               <div
-                key={index}
                 onClick={() => setSelectedImage(index)}
-                className="relative aspect-square rounded-xl overflow-hidden cursor-pointer group"
+                className="relative aspect-square rounded-xl overflow-hidden cursor-pointer group shadow-md transition-shadow duration-300 hover:shadow-xl"
               >
                 <Image
                   src={image.src}
@@ -145,6 +162,7 @@ export default function GaleriPage() {
                   </div>
                 </div>
               </div>
+              </ScrollReveal>
             ))}
           </div>
 
@@ -200,9 +218,11 @@ export default function GaleriPage() {
       )}
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-[#B2EBF2] via-[#80DEEA] to-[#B2EBF2]">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto text-center">
+      <section className="relative overflow-hidden py-20 md:py-24 bg-gradient-to-r from-[#B2EBF2] via-[#80DEEA] to-[#B2EBF2]">
+        <div className="pointer-events-none absolute -top-10 left-[10%] h-40 w-40 rounded-full bg-white/40 blur-2xl animate-mk-drift" aria-hidden></div>
+        <div className="pointer-events-none absolute bottom-0 right-[8%] h-48 w-48 rounded-full bg-[#FFE082]/40 blur-3xl animate-mk-drift" style={{ animationDelay: '-6s' }} aria-hidden></div>
+        <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
+          <ScrollReveal className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-[#006064] mb-6">
               Ingin Melihat Langsung Kegiatan Kami?
             </h2>
@@ -212,20 +232,20 @@ export default function GaleriPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button
                 onClick={handleWhatsAppClick}
-                className="flex items-center justify-center space-x-2 bg-[#25D366] hover:bg-[#128C7E] text-white px-8 py-4 rounded-full font-semibold shadow-lg"
+                className="flex items-center justify-center space-x-2 bg-[#25D366] hover:bg-[#128C7E] text-white px-8 py-4 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
               >
                 <MessageCircle className="h-5 w-5" />
                 <span>Jadwalkan Kunjungan</span>
               </button>
               <Link
                 href="/kontak"
-                className="flex items-center justify-center space-x-2 bg-[#006064] hover:bg-[#004D40] text-white px-8 py-4 rounded-full font-semibold shadow-lg"
+                className="flex items-center justify-center space-x-2 bg-[#006064] hover:bg-[#004D40] text-white px-8 py-4 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
               >
                 <span>Lihat Lokasi</span>
                 <ArrowRight className="h-5 w-5" />
               </Link>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
     </div>
