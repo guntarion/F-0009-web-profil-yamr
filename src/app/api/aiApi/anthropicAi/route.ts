@@ -1,12 +1,16 @@
 // src/app/api/aiApi/anthropicAi/route.ts
 import Anthropic from '@anthropic-ai/sdk';
 import { NextResponse } from 'next/server';
+import { batasiPermintaan } from '@/lib/rate-limit';
 
 const client = new Anthropic({
   apiKey: process.env.ANTHROPIC_API,
 });
 
 export async function POST(req: Request) {
+  const terlaluSering = await batasiPermintaan(req, 'ai');
+  if (terlaluSering) return terlaluSering;
+
   console.log('Starting Anthropic API request');
   try {
     const body = await req.json();

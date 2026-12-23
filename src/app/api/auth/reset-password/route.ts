@@ -2,6 +2,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
 import { prisma } from '@/utils/prisma';
+import { batasiPermintaan } from '@/lib/rate-limit';
 
 /**
  * API route for processing password resets
@@ -14,6 +15,9 @@ export const dynamic = 'force-dynamic';
  * POST handler for password reset
  */
 export async function POST(request: NextRequest) {
+  const terlaluSering = await batasiPermintaan(request, 'resetPassword');
+  if (terlaluSering) return terlaluSering;
+
   try {
     const { token, password } = await request.json();
 

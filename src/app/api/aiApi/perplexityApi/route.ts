@@ -1,6 +1,7 @@
 // src/app/api/aiApi/perplexityApi/route.ts
 import OpenAI from 'openai';
 import { NextResponse } from 'next/server';
+import { batasiPermintaan } from '@/lib/rate-limit';
 
 // Define an extended type for the Perplexity response
 type PerplexityChatCompletion = OpenAI.Chat.Completions.ChatCompletion & {
@@ -13,6 +14,9 @@ const client = new OpenAI({
 });
 
 export async function POST(req: Request) {
+  const terlaluSering = await batasiPermintaan(req, 'ai');
+  if (terlaluSering) return terlaluSering;
+
   try {
     const { messages } = await req.json();
 

@@ -10,8 +10,8 @@ export const ArticleStatusEnum = z.enum([
   'REJECTED',
 ]);
 
-// Article Create Schema
-export const ArticleCreateSchema = z.object({
+// Field artikel tanpa nilai bawaan, dipakai untuk tambah dan ubah.
+const ArticleFields = z.object({
   title: z
     .string()
     .min(5, 'Judul minimal 5 karakter')
@@ -28,7 +28,7 @@ export const ArticleCreateSchema = z.object({
   categoryId: z.string().min(1, 'Kategori harus dipilih'),
   tags: z.array(z.string()).max(10, 'Maksimal 10 tag').optional(),
   unitId: z.string().min(1, 'Unit harus dipilih'),
-  status: ArticleStatusEnum.optional().default('DRAFT'),
+  status: ArticleStatusEnum.optional(),
   publishedAt: z.coerce.date().optional().nullable(),
   scheduledAt: z.coerce.date().optional().nullable(),
   metaTitle: z.string().max(70, 'Meta title maksimal 70 karakter').optional(),
@@ -36,8 +36,14 @@ export const ArticleCreateSchema = z.object({
   metaKeywords: z.string().max(200, 'Meta keywords maksimal 200 karakter').optional(),
 });
 
-// Article Update Schema (partial)
-export const ArticleUpdateSchema = ArticleCreateSchema.partial().extend({
+// Article Create Schema
+export const ArticleCreateSchema = ArticleFields.extend({
+  status: ArticleStatusEnum.optional().default('DRAFT'),
+});
+
+// Article Update Schema (partial). Jangan diturunkan dari ArticleCreateSchema: di zod 4
+// nilai bawaan tetap terisi setelah .partial(), sehingga artikel terbit kembali jadi draf.
+export const ArticleUpdateSchema = ArticleFields.partial().extend({
   id: z.string().min(1, 'ID artikel diperlukan'),
 });
 

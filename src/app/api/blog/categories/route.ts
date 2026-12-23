@@ -78,7 +78,7 @@ export async function POST(request: NextRequest) {
           error: {
             code: 'VALIDATION_ERROR',
             message: 'Validation failed',
-            details: validation.error.errors,
+            details: validation.error.issues,
           },
         },
         { status: 400 }

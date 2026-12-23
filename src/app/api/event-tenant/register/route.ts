@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/utils/prisma';
 import { JenisProdukTenant, KegiatanEventTenant } from '@prisma/client';
+import { batasiPermintaan } from '@/lib/rate-limit';
 
 // Helper to generate registration number
 async function generateRegistrationNumber() {
@@ -55,6 +56,9 @@ interface TenantRegistrationData {
 }
 
 export async function POST(request: NextRequest) {
+  const terlaluSering = await batasiPermintaan(request, 'daftarEvent');
+  if (terlaluSering) return terlaluSering;
+
   try {
     const data: TenantRegistrationData = await request.json();
 

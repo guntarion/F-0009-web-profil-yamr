@@ -2054,3 +2054,16 @@ model KenaliKamiMetric {
 
   @@map("kenali_kami_metrics")
 }
+
+// ===========================================
+// RATE LIMIT (src/lib/rate-limit.ts)
+// ===========================================
+
+model RateLimit {
+  key     String   @id
+  count   Int
+  resetAt DateTime @map("reset_at") @db.Timestamptz(3)
+
+  @@index([resetAt])
+  @@map("rate_limits")
+}

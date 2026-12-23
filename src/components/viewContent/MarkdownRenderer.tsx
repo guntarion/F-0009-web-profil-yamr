@@ -21,7 +21,7 @@ const MarkdownRenderer: React.FC<{ content: string }> = ({ content }) => {
       theme: 'neutral',
       securityLevel: 'loose',
       // Additional configuration
-      flowchart: { useMaxWidth: true, htmlLabels: true },
+      flowchart: { useMaxWidth: true },
       fontFamily: 'system-ui, -apple-system, sans-serif',
     });
 

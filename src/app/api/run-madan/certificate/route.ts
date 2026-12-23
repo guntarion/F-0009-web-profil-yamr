@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/utils/prisma';
+import { batasiPermintaan } from '@/lib/rate-limit';
 
 // Normalize phone number to Indonesian format (62XXXXXXXXX)
 function normalizePhoneNumber(phone: string): string[] {
@@ -27,6 +28,9 @@ function normalizePhoneNumber(phone: string): string[] {
 }
 
 export async function GET(request: NextRequest) {
+  const terlaluSering = await batasiPermintaan(request, 'sertifikat');
+  if (terlaluSering) return terlaluSering;
+
   try {
     const searchParams = request.nextUrl.searchParams;
     const phone = searchParams.get('phone');

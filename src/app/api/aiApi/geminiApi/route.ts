@@ -1,6 +1,7 @@
 // src\app\api\aiApi\geminiApi\route.ts
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { NextResponse } from 'next/server';
+import { batasiPermintaan } from '@/lib/rate-limit';
 
 // Validate environment variable
 if (!process.env.GEMINI_KEY) {
@@ -13,6 +14,9 @@ const defaultModel = 'gemini-1.5-pro';
 const defaultSystemInstruction = 'You are a helpful AI assistant that provides clear and accurate information.';
 
 export async function POST(req: Request) {
+  const terlaluSering = await batasiPermintaan(req, 'ai');
+  if (terlaluSering) return terlaluSering;
+
   try {
     // Validate request body
     if (!req.body) {

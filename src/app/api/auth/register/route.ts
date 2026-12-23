@@ -2,6 +2,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
 import { prisma } from '@/utils/prisma';
+import { batasiPermintaan } from '@/lib/rate-limit';
 
 /**
  * API route for user registration
@@ -15,6 +16,9 @@ export const dynamic = 'force-dynamic';
  * POST handler for user registration
  */
 export async function POST(request: NextRequest) {
+  const terlaluSering = await batasiPermintaan(request, 'daftarAkun');
+  if (terlaluSering) return terlaluSering;
+
   try {
     const { name, email, password } = await request.json();
 

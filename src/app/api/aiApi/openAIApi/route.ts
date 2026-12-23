@@ -2,12 +2,16 @@
 import { OpenAI } from 'openai';
 import { NextResponse } from 'next/server';
 import type { ChatCompletionMessageParam } from 'openai/resources/chat/completions';
+import { batasiPermintaan } from '@/lib/rate-limit';
 
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 });
 
 export async function POST(req: Request) {
+  const terlaluSering = await batasiPermintaan(req, 'ai');
+  if (terlaluSering) return terlaluSering;
+
   try {
     if (!req.body) {
       return NextResponse.json({ error: 'Request body is required' }, { status: 400 });

@@ -89,7 +89,7 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
           error: {
             code: 'VALIDATION_ERROR',
             message: 'Validation failed',
-            details: validation.error.errors,
+            details: validation.error.issues,
           },
         },
         { status: 400 }

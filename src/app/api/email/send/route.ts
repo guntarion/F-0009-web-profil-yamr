@@ -3,6 +3,7 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import { batasiPermintaan } from '@/lib/rate-limit';
 
 // Define the request body type
 interface SendEmailRequestBody {
@@ -18,6 +19,9 @@ interface SendEmailRequestBody {
  * @returns Response indicating success or failure
  */
 export async function POST(request: NextRequest) {
+  const terlaluSering = await batasiPermintaan(request, 'email');
+  if (terlaluSering) return terlaluSering;
+
   try {
     // Parse the request body
     const body: SendEmailRequestBody = await request.json();

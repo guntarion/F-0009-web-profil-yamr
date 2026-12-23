@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/utils/prisma';
 import { Gender } from '@prisma/client';
+import { batasiPermintaan } from '@/lib/rate-limit';
 
 // Helper to generate registration number for Senam
 async function generateSenamRegistrationNumber() {
@@ -90,6 +91,9 @@ interface SenamRegistrationData {
 }
 
 export async function POST(request: NextRequest) {
+  const terlaluSering = await batasiPermintaan(request, 'daftarEvent');
+  if (terlaluSering) return terlaluSering;
+
   try {
     const data: SenamRegistrationData = await request.json();
 

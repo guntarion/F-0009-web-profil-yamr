@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { prisma } from '@/utils/prisma';
 import { sendEmail, generatePasswordResetEmail } from '@/utils/email';
+import { batasiPermintaan } from '@/lib/rate-limit';
 
 /**
  * API route for handling password reset requests
@@ -16,12 +17,19 @@ export const dynamic = 'force-dynamic';
  * POST handler for password reset requests
  */
 export async function POST(request: NextRequest) {
+  const terlaluSering = await batasiPermintaan(request, 'lupaPasswordIp');
+  if (terlaluSering) return terlaluSering;
+
   try {
     const { email } = await request.json();
 
     if (typeof email !== 'string' || !email) {
       return NextResponse.json({ message: 'Email is required' }, { status: 400 });
     }
+
+    // Sebelum mencari user, supaya email terdaftar dan tidak terdaftar diperlakukan sama.
+    const emailTerlaluSering = await batasiPermintaan(request, 'lupaPasswordEmail', email);
+    if (emailTerlaluSering) return emailTerlaluSering;
 
     // Find user by email using Prisma
     const user = await prisma.user.findUnique({

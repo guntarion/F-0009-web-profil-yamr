@@ -1,6 +1,7 @@
 // src/app/api/auth/validate-reset-token/route.ts
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/utils/prisma';
+import { batasiPermintaan } from '@/lib/rate-limit';
 
 /**
  * API route for validating password reset tokens
@@ -13,6 +14,9 @@ export const dynamic = 'force-dynamic';
  * GET handler for token validation
  */
 export async function GET(request: NextRequest) {
+  const terlaluSering = await batasiPermintaan(request, 'resetPassword');
+  if (terlaluSering) return terlaluSering;
+
   try {
     // Use URL constructor to safely get search params
     const url = new URL(request.url);
