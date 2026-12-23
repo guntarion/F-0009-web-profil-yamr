@@ -110,29 +110,6 @@ const ConnectionDiagnostic: React.FC = () => {
                   <li><span className="font-mono">Storage Path:</span> {DO_SPACES_INFO.FOLDER_PATH}</li>
                 </ul>
               </div>
-              <div>
-                <p className="font-medium mb-1">Environment Check:</p>
-                <ul className="space-y-1 text-gray-600 dark:text-gray-400">
-                  <li>
-                    <span className="font-mono">DO_SPACE_ENDPOINT:</span> {' '}
-                    <span className="font-mono">
-                      {process.env.NEXT_PUBLIC_DO_SPACE_ENDPOINT ? 'Configured ✓' : 'Missing ✗'}
-                    </span>
-                  </li>
-                  <li>
-                    <span className="font-mono">DO_SPACE_ACCESS_KEY:</span> {' '}
-                    <span className="font-mono">
-                      {process.env.NEXT_PUBLIC_DO_SPACE_ACCESS_KEY ? 'Configured ✓' : 'Missing ✗'}
-                    </span>
-                  </li>
-                  <li>
-                    <span className="font-mono">DO_SPACE_SECRET_KEY:</span> {' '}
-                    <span className="font-mono">
-                      {process.env.NEXT_PUBLIC_DO_SPACE_SECRET_KEY ? 'Configured ✓' : 'Missing ✗'}
-                    </span>
-                  </li>
-                </ul>
-              </div>
             </div>
           </div>
 

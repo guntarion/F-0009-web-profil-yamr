@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
   try {
     const { email } = await request.json();
 
-    if (!email) {
+    if (typeof email !== 'string' || !email) {
       return NextResponse.json({ message: 'Email is required' }, { status: 400 });
     }
 
@@ -28,14 +28,11 @@ export async function POST(request: NextRequest) {
       where: { email },
     });
 
-    if (!user) {
-      // Don't reveal if email exists or not for security
-      return NextResponse.json({ message: 'If a user with that email exists, we have sent them a password reset link' }, { status: 200 });
-    }
-
-    // If user registered with Google (no password), don't allow reset
-    if (!user.password) {
-      return NextResponse.json({ message: 'This account uses Google sign-in and cannot reset password' }, { status: 400 });
+    // Jawaban sama untuk email tak dikenal, akun Google (tanpa password), dan sukses,
+    // supaya tidak bisa dipakai menebak email yang terdaftar.
+    const jawaban = { message: 'If a user with that email exists, we have sent them a password reset link' };
+    if (!user?.password) {
+      return NextResponse.json(jawaban, { status: 200 });
     }
 
     // Generate reset token
@@ -62,7 +59,7 @@ export async function POST(request: NextRequest) {
       html: generatePasswordResetEmail(user.name, resetLink),
     });
 
-    return NextResponse.json({ message: 'Password reset link sent' }, { status: 200 });
+    return NextResponse.json(jawaban, { status: 200 });
   } catch (error) {
     console.error('Error in forgot password:', error);
     return NextResponse.json({ message: 'An error occurred while processing your request' }, { status: 500 });

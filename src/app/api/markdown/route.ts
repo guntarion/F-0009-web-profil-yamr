@@ -49,7 +49,6 @@ export async function GET(request: NextRequest) {
       return NextResponse.json(
         {
           error: 'Case study not found',
-          path: filePath,
           success: false,
         },
         { status: 404 }

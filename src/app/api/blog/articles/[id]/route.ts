@@ -23,6 +23,19 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       );
     }
 
+    if (article.status !== 'PUBLISHED') {
+      const session = await getServerSession(authOptions);
+      const bolehLihat =
+        ['admin', 'editor', 'moderator'].includes(session?.user?.role || '') ||
+        (!!session?.user?.id && session.user.id === article.authorId);
+      if (!bolehLihat) {
+        return NextResponse.json(
+          { error: { code: 'NOT_FOUND', message: 'Article not found' } },
+          { status: 404 }
+        );
+      }
+    }
+
     return NextResponse.json(article);
   } catch (error) {
     console.error('Error fetching article:', error);

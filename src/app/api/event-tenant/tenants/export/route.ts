@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { prisma } from '@/utils/prisma';
+import { escapeCSV } from '@/lib/csv';
 import { authOptions } from '@/app/api/auth/[...nextauth]/options';
 
 // Product type labels for CSV
@@ -109,14 +110,6 @@ export async function GET() {
         new Date(tenant.createdAt).toLocaleDateString('id-ID'),
       ]);
     });
-
-    // Create CSV string
-    const escapeCSV = (value: string) => {
-      if (value.includes(',') || value.includes('"') || value.includes('\n')) {
-        return `"${value.replace(/"/g, '""')}"`;
-      }
-      return value;
-    };
 
     const csvContent = [
       headers.map(escapeCSV).join(','),

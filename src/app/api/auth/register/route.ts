@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
     const { name, email, password } = await request.json();
 
     // Validate input
-    if (!name || !email || !password) {
+    if (![name, email, password].every((v) => typeof v === 'string' && v)) {
       return NextResponse.json({ message: 'Missing required fields' }, { status: 400 });
     }
 
@@ -35,16 +35,14 @@ export async function POST(request: NextRequest) {
     // Hash password
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    // Determine role - special handling for admin email
-    const role: 'admin' | 'member' = email === 'guntarion@gmail.com' ? 'admin' : 'member';
-
     // Create new user in PostgreSQL via Prisma
     const newUser = await prisma.user.create({
       data: {
         name,
         email,
         password: hashedPassword,
-        role,
+        // Email di sini belum diverifikasi, jadi jangan pernah memberi peran lebih dari member.
+        role: 'member',
       },
       select: {
         id: true,

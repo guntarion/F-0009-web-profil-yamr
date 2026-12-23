@@ -34,11 +34,23 @@ export async function GET(request: NextRequest) {
       );
     }
 
+    // Draf dan status lain hanya untuk pengelola artikel.
+    const publik = filters.status === ArticleStatus.PUBLISHED;
+    if (!publik) {
+      const session = await getServerSession(authOptions);
+      if (!['admin', 'editor', 'moderator'].includes(session?.user?.role || '')) {
+        return NextResponse.json(
+          { error: { code: 'FORBIDDEN', message: 'Insufficient permissions' } },
+          { status: 403 }
+        );
+      }
+    }
+
     const result = await getArticles(filters);
 
     return NextResponse.json(result, {
       headers: {
-        'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
+        'Cache-Control': publik ? 'public, s-maxage=60, stale-while-revalidate=300' : 'private, no-store',
       },
     });
   } catch (error) {

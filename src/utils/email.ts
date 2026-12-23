@@ -38,7 +38,7 @@ export function generatePasswordResetEmail(name: string, resetLink: string) {
   return `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
       <h2 style="color: #333; margin-bottom: 20px;">Permintaan Pengaturan Ulang Kata Sandi</h2>
-      <p>Halo ${name},</p>
+      <p>Halo ${name.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)},</p>
       <p>Kami menerima permintaan untuk mengatur ulang kata sandi Anda. Silakan klik tombol di bawah ini untuk mengatur ulang kata sandi Anda:</p>
       <div style="text-align: center; margin: 30px 0;">
         <a href="${resetLink}" style="background-color: #4F46E5; color: white; padding: 12px 24px; text-decoration: none; border-radius: 4px; font-weight: bold;">

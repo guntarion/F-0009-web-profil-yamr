@@ -126,5 +126,11 @@ export const config = {
     '/api/jamaah/:path*',
     '/api/poliklinik/:path*',
     '/api/keuangan/:path*',
+    '/api/email/:path*',
+    '/api/spaces-digital-ocean/:path*',
+    '/api/facebook/:path*',
+    '/api/aiApi/:path*',
+    '/api/run-madan/:path*',
+    '/api/event-tenant/:path*',
   ],
 };
